@@ -94,10 +94,14 @@ describe('Dubai 2026 single-day programme', () => {
     expect(JSON.stringify(dubaiSpeakers2026)).not.toMatch(/Victor Perez|Klavs/);
   });
 
-  test('Antonio Juanilla Daedoryx presentation sits between the talks and B2B networking', () => {
+  test('Tanvi Mittal takes 16:15-16:45 and the Daedoryx presentation moves to the closing (Antonio, 28-nov)', () => {
     const pres = items.find((x) => x.type === 'presentation');
     expect(pres).toMatchObject({ start: '16:15', end: '16:45' });
-    expect(pres.details.en).toContain('Antonio Juanilla');
+    expect(pres.topic.en).toContain('Tanvi Mittal');
+    const closing = items.find((x) => x.type === 'closing');
+    expect(closing).toMatchObject({ start: '17:30', end: '17:45' });
+    expect(closing.details.en).toContain('Daedoryx');
+    expect(closing.details.en).toContain('Antonio Juanilla');
   });
 
   test('declined speaker and talk stay out of every public dataset', () => {
