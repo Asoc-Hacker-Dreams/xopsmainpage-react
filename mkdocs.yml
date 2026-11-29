@@ -1,0 +1,9 @@
+site_name: xopsmainpage-react
+site_description: "Landing principal de X-Ops en React."
+repo_url: https://github.com/Asoc-Hacker-Dreams/xopsmainpage-react
+edit_uri: edit/develop/docs/
+docs_dir: docs
+nav:
+  - Inicio: index.md
+plugins:
+  - techdocs-core
