@@ -1,0 +1,138 @@
+import { describe, expect, test, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
+import Dubai2027Page from './Dubai2027Page';
+import Dubai2026Archive from './Dubai2026Archive';
+import { dubai2027 } from '../data/dubai2027';
+import { dubaiSponsors2026 } from '../data/dubaiSponsors2026';
+import { dubaiMediaPartners2026 } from '../data/dubaiMediaPartners2026';
+import { dubaiProgramme2026 } from '../data/dubaiProgramme2026';
+import en from '../i18n/locales/en.json';
+
+// i18n real (en) sin montar el provider entero: mismo patrón que
+// DubaiMediaPartners.test.jsx. Si una clave no existe, `t` devuelve la clave
+// cruda y el assertion de "sin claves crudas" lo detecta.
+vi.mock('react-i18next', () => {
+  const resolve = (key, opts) => {
+    let value = key.split('.').reduce((acc, part) => acc?.[part], en);
+    // i18next resuelve los plurales con count (talkCount_one / talkCount_other).
+    if (value && typeof value === 'object' && opts && 'count' in opts) {
+      value = opts.count === 1 ? (value._one ?? value.one) : (value._other ?? value.other);
+    }
+    if (typeof value === 'string' && opts) {
+      return value.replace(/\{\{(\w+)\}\}/g, (_, name) => opts[name] ?? '');
+    }
+    return value;
+  };
+  return {
+    useTranslation: () => ({
+      t: resolve,
+      i18n: { language: 'en', changeLanguage: vi.fn() },
+    }),
+  };
+});
+
+// El archivo 2026 monta agenda + ponentes + sponsors + media partners en un
+// solo arbol: en jsdom cada render pasa de 5s, el timeout por defecto.
+vi.setConfig({ testTimeout: 30000 });
+
+const renderPage = (ui) => render(
+  <HelmetProvider>
+    <MemoryRouter>{ui}</MemoryRouter>
+  </HelmetProvider>,
+);
+
+const rawKeys = (container) => (container.textContent.match(/\b(dubai2027|dubaiArchive|dubaiSponsors)\.[A-Za-z.]+/g) || []);
+
+describe('X-Ops Dubai 2027 (/dubai)', () => {
+  test('renders the announcement headline and the published date window', () => {
+    const { container } = renderPage(<Dubai2027Page />);
+    expect(screen.getByRole('heading', { level: 1, name: en.dubai2027.title })).toBeTruthy();
+    expect(container.textContent).toContain(en.dubai2027.intro.title); // Late November 2027 · Dubai
+    expect(container.textContent).toContain(dubai2027.dates.en);
+    expect(rawKeys(container)).toHaveLength(0);
+  });
+
+  test('has a newsletter form, a sponsorship dossier download and a recap link', () => {
+    renderPage(<Dubai2027Page />);
+    expect(screen.getByLabelText(en.dubai2027.newsletter.label)).toBeTruthy();
+    expect(screen.getByRole('button', { name: en.dubai2027.newsletter.cta })).toBeTruthy();
+    const dossier = screen.getByRole('link', { name: en.dubai2027.sponsorship.cta });
+    expect(dossier.getAttribute('href')).toBe(dubai2027.dossier.en);
+    expect(screen.getByRole('link', { name: en.dubai2027.recap.cta })).toBeTruthy();
+  });
+
+  test('does not render the CFP block while Sessionize 2027 is closed', () => {
+    const { container } = renderPage(<Dubai2027Page />);
+    expect(dubai2027.cfp.open).toBe(false);
+    expect(container.querySelector('#cfp')).toBeNull();
+    expect(container.textContent).not.toContain(en.dubai2027.cfp.title);
+  });
+
+  test('"Dubai 2026 in numbers" only shows figures derived from published data', () => {
+    const { container } = renderPage(<Dubai2027Page />);
+    expect(container.textContent).toContain(en.dubai2027.numbers.title);
+    // Charlas, ponentes, aforo, sponsors y media partners salen de los datos.
+    const talks = String(dubaiProgramme2026.items.filter((slot) => slot.sessionId).length);
+    expect(container.textContent).toContain(talks);
+    expect(container.textContent).toContain(String(dubaiProgramme2026.capacity));
+    expect(container.textContent).toContain(String(dubaiSponsors2026.length));
+    expect(container.textContent).toContain(String(dubaiMediaPartners2026.length));
+    // Ninguna cifra de asistencia o impacto (esas las confirma Antonio).
+    expect(container.textContent).not.toMatch(/attendees? (came|present)|asistentes (asistieron|presentes)/i);
+  });
+
+  test('never links to the retired registration or to ticket purchase', () => {
+    const { container } = renderPage(<Dubai2027Page />);
+    const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    expect(hrefs.some((h) => h && h.includes('/registro'))).toBe(false);
+    expect(hrefs.some((h) => h && h.includes('openTickets'))).toBe(false);
+  });
+});
+
+describe('X-Ops Dubai 2026 archive (/dubai/2026)', () => {
+  test('renders agenda, speakers, sponsors and media partners sections', () => {
+    const { container } = renderPage(<Dubai2026Archive />);
+    for (const id of ['agenda', 'ponentes', 'patrocinadores', 'media-partners']) {
+      expect(container.querySelector(`#${id}`), `falta #${id}`).toBeTruthy();
+    }
+    expect(rawKeys(container)).toHaveLength(0);
+  });
+
+  test('lists the confirmed sponsors and every media partner', () => {
+    const { container } = renderPage(<Dubai2026Archive />);
+    for (const sponsor of dubaiSponsors2026) {
+      expect(screen.getByRole('heading', { level: 3, name: sponsor.name })).toBeTruthy();
+    }
+    expect(screen.getAllByRole('article').length).toBeGreaterThanOrEqual(
+      dubaiSponsors2026.length + dubaiMediaPartners2026.length,
+    );
+    expect(container.textContent).toContain(en.dubaiSponsors.title);
+  });
+
+  test('shows the final agenda (10 talks) with the post-event note', () => {
+    const { container } = renderPage(<Dubai2026Archive />);
+    const talks = dubaiProgramme2026.items.filter((slot) => slot.sessionId);
+    expect(talks).toHaveLength(10);
+    // El disclaimer de la agenda explica por qué no están las sesiones no
+    // celebradas (Harmeet y Tanvi) sin nombrar a nadie.
+    expect(container.textContent).toMatch(/sessions that did not take place are not listed/i);
+    expect(container.textContent).not.toMatch(/Harmeet|Tanvi/);
+  });
+
+  test('has no registration, ticket or purchase CTA', () => {
+    const { container } = renderPage(<Dubai2026Archive />);
+    const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    expect(hrefs.some((h) => h && h.includes('/registro'))).toBe(false);
+    expect(hrefs.some((h) => h && h.includes('openTickets'))).toBe(false);
+    expect(container.textContent).not.toMatch(/reserve your spot|reserva tu entrada|buy ticket/i);
+    // El único CTA principal es volver al anuncio de 2027. Se busca en el
+    // contenedor y no con getByRole: calcular el nombre accesible de los 66
+    // enlaces del archivo sobre todo document.body tarda ~30s en jsdom.
+    const cta = [...container.querySelectorAll('a')]
+      .find((a) => a.textContent.trim() === en.dubaiArchive.finalCta);
+    expect(cta, 'falta el CTA al anuncio de 2027').toBeTruthy();
+    expect(cta.getAttribute('href')).toBe('/dubai');
+  });
+});

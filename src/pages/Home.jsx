@@ -17,11 +17,11 @@ const Home = () => {
   return (
     <>
       <SEO
-        title="X-Ops Conference 2026 · Madrid aplazado, Dubái sigue adelante"
-        description="Aviso oficial: X-Ops Madrid 2026 se aplaza, nueva fecha por confirmar. X-Ops Dubai 2026 continúa adelante."
+        title="X-Ops Conference · Madrid aplazado · Dubái 2027"
+        description="Aviso oficial: X-Ops Madrid 2026 se aplaza, nueva fecha por confirmar. X-Ops Dubai 2026 se celebró el 30 de noviembre de 2026 y X-Ops Dubai 2027 se anuncia para finales de noviembre de 2027."
         path="/"
         image="https://xopsconference.com/icon-512x512.png"
-        keywords="X-Ops Conference, DevOps, DevSecOps, AIOps, MLOps, Platform Engineering, Ciberseguridad, SecOps, Kubernetes, Madrid, Dubai, conferencia tecnología 2026"
+        keywords="X-Ops Conference, DevOps, DevSecOps, AIOps, MLOps, Platform Engineering, Ciberseguridad, SecOps, Kubernetes, Madrid, Dubai, Dubai 2027, conferencia tecnología"
         lang="es"
         alternates={[
           { hrefLang: 'es', href: 'https://xopsconference.com/' },
@@ -40,8 +40,8 @@ const Home = () => {
             {
               "@type": "ListItem",
               "position": 2,
-              "url": "https://dubai.xopsconference.com",
-              "name": "X-Ops Dubai 2026"
+              "url": "https://xopsconference.com/dubai",
+              "name": "X-Ops Dubai 2027"
             }
           ]
         }}

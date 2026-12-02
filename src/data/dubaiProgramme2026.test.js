@@ -26,9 +26,11 @@ describe('Dubai 2026 single-day programme', () => {
   });
 
   test('10 accepted talks, unique, all present in the session dataset', () => {
-    expect(talks).toHaveLength(11);
+    // Post-evento (Antonio, 1-dic-2026): Harmeet Singh no asistio, asi que su charla
+    // sale de la agenda y el total baja de 11 a 10 charlas.
+    expect(talks).toHaveLength(10);
     const ids = talks.map((x) => x.sessionId);
-    expect(new Set(ids).size).toBe(11);
+    expect(new Set(ids).size).toBe(10);
     expect([...ids].sort()).toEqual(Object.keys(dubaiAcceptedSessions2026).sort());
   });
 
@@ -51,7 +53,6 @@ describe('Dubai 2026 single-day programme', () => {
     expect(placed).toEqual({
       '1341342': ['09:15', '09:45'], // Daria Kasatkina
       '1319799': ['09:45', '10:15'], // Valeria Bogatyreva
-      '1318615': ['10:30', '11:00'], // Harmeet Singh
       '1315380': ['11:00', '11:30'], // Ashish Jaiswal
       '1339445': ['11:30', '12:00'], // Ravindra Verma
       '1321418': ['12:00', '12:30'], // Hannah Suarez
@@ -94,14 +95,25 @@ describe('Dubai 2026 single-day programme', () => {
     expect(JSON.stringify(dubaiSpeakers2026)).not.toMatch(/Victor Perez|Klavs/);
   });
 
-  test('Tanvi Mittal takes 16:15-16:45 and the Daedoryx presentation moves to the closing (Antonio, 28-nov)', () => {
-    const pres = items.find((x) => x.type === 'presentation');
-    expect(pres).toMatchObject({ start: '16:15', end: '16:45' });
-    expect(pres.topic.en).toContain('Tanvi Mittal');
+  // Post-evento (Antonio, 1-dic-2026): Tanvi Mittal no asistio, asi que su sesion
+  // invitada de las 16:15 desaparece de la agenda publicada. La clausura conserva la
+  // presentacion de Daedoryx, que se movio ahi el 28-nov.
+  test('la sesion invitada de Tanvi Mittal ya no figura y la clausura conserva Daedoryx', () => {
+    expect(items.some((x) => x.type === 'presentation')).toBe(false);
+    expect(JSON.stringify(items)).not.toMatch(/Tanvi/);
     const closing = items.find((x) => x.type === 'closing');
     expect(closing).toMatchObject({ start: '17:30', end: '17:45' });
     expect(closing.details.en).toContain('Daedoryx');
     expect(closing.details.en).toContain('Antonio Juanilla');
+  });
+
+  // Post-evento (Antonio, 1-dic-2026): Harmeet Singh y Tanvi Mittal no asistieron.
+  // Sus datos no pueden volver a la agenda publicada, a los ponentes ni a las empresas
+  // de ponentes (mismo regresor que la baja de Sergei Pronin del 25-nov).
+  test('los ponentes que no asistieron no aparecen en ningun dataset publico', () => {
+    expect(JSON.stringify({ dubaiProgramme2026, dubaiAcceptedSessions2026, dubaiSpeakers2026 }))
+      .not.toMatch(/Harmeet|Tanvi|1318615|b29d5315/);
+    expect(dubaiProgramme2026.items.some((x) => x.sessionId === '1318615')).toBe(false);
   });
 
   test('declined speaker and talk stay out of every public dataset', () => {
@@ -132,7 +144,6 @@ describe('todo ponente con entrada emitida aparece en la agenda', () => {
       ['Rishi Mondal', '1345297', null],
       ['Sonia Valeja', '1317552', null],
       ['Valeria Bogatyreva', '1319799', null],
-      ['Harmeet Singh', '1318615', null],
       ['Ravindra Verma', '1339445', null],
       ['Daria Kasatkina', '1341342', null],
     ];

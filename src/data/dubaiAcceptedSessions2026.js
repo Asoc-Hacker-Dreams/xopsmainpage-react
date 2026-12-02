@@ -1,4 +1,7 @@
-// Public Dubai 2026 single-day (30 Nov) accepted-session details. Only the 10 talks in the confirmed jornada única agenda are kept (Antonio, 24-nov).
+// Public Dubai 2026 single-day (30 Nov) accepted-session details. ARCHIVO (evento celebrado).
+// 10 charlas: las 11 aceptadas menos la de Harmeet Singh, que no asistio (Antonio, 1-dic-2026);
+// tampoco figura su ficha de ponente. Tanvi Mittal (sesion invitada) nunca estuvo en este dataset.
+// Suena redundante con el segundo bloque: se conserva la cabecera historica de origen.
 // Public Dubai 2026 accepted-session details and speaker photos + biographies.
 // Source: organiser's 12 Nov 2026 accepted-session export plus the public Sessionize /view/All feed.
 // Private emails and attendance flags intentionally excluded; panel roles have not been assigned.
@@ -22,17 +25,6 @@ export const dubaiAcceptedSessions2026 = {
     "durationMinutes": 30,
     "speakers": [
       "3047a4f7-f794-49a5-85db-94e63e2af22c"
-    ],
-    "sourceTrack": "Conference"
-  },
-  "1318615": {
-    "id": "1318615",
-    "title": "Detect, Decide, Report: Automating CRA's 24-Hour Vulnerability Response with Elastic and Ansible",
-    "description": "Starting September 2026, the EU Cyber Resilience Act requires software manufacturers to detect and report actively exploited vulnerabilities within 24 hours. \n\nThis session walks through a working automation setup built on Elastic and Ansible: every build generates a live SBOM, streamed into Elasticsearch and enriched against CISA's KEV catalog and EPSS scores, visualized in Kibana. \n\nWhen a detection rule fires, the system checks context and either triggers a scoped Ansible playbook or routes to an engineer. Every action is logged, thereby producing a compliance report draft automatically.\n\nAttendees will leave with:\n\n1. A reference architecture diagram and source code on GitHub\n2. Ansible roles for SBOM generation, KEV/EPSS enrichment, and remediation\n3. A working example turning logs into a compliance report draft\n4. An honest look at where automation is safe, and where judgment matters",
-    "language": "English",
-    "durationMinutes": 30,
-    "speakers": [
-      "b29d5315-2fec-4dd6-8a91-30efcd6d0a68"
     ],
     "sourceTrack": "Conference"
   },
@@ -152,15 +144,6 @@ export const dubaiSpeakers2026 = {
     "photo": "/speakers/jay-prajapat-profile.png",
     "linkedIn": "https://www.linkedin.com/in/jayy-p/",
     "bio": "Jay Prajapat is a technology leader and engineer with 15 years of experience taking software products from concept to MVP and scaling them into production-ready platforms.\n\nAt RankRabbitAI, Jay leads engineering initiatives focused on building AI-powered applications and production-grade agentic AI systems. His current interests and contributions include agentic AI architectures, developing intelligent agents using Google's Agent Development Kit (ADK), and advancing AI evaluation practices to improve agent reliability, quality, observability, and performance. He is also engaged with the broader AI ecosystem through contributions and involvement with the Agentic AI Foundation (AAIF).\n\nHis engineering philosophy is simple: the right boundaries matter more than the right buzzwords, and a system you cannot observe is a system you cannot trust.\n\nJay is a Certified SAFe Practitioner, an active mentor to fellow engineers, and is based in Ahmedabad, India."
-  },
-  "b29d5315-2fec-4dd6-8a91-30efcd6d0a68": {
-    "id": "b29d5315-2fec-4dd6-8a91-30efcd6d0a68",
-    "name": "Harmeet Singh",
-    "role": "Automation and Observability Lead, MetLife",
-    "photo": "https://cdn.sessionize.com/image/de38-400o400o1-GtwspcZQa5sa9Q2N5V12o8.jpg",
-    "linkedIn": "https://www.linkedin.com/in/helloharmeet/",
-    "sessionizeProfile": "https://sessionize.com/harmeet-singh",
-    "bio": "Harmeet Singh is the Automation and Observability Lead at MetLife, leading engineering teams building automation and observability platforms across the EMEA region. His work sits at the intersection of infrastructure automation, security observability, and compliance across regulated European environments. Over the past decade, he has worked in platform engineering and large-scale infrastructure automation, focused on systems that reduce manual intervention and improve operational reliability."
   },
   "8ea2939d-46a5-419e-918c-957367d62c1c": {
     "id": "8ea2939d-46a5-419e-918c-957367d62c1c",

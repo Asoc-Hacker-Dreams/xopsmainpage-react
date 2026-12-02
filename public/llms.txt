@@ -1,13 +1,14 @@
 # X-Ops Conference
 
-> X-Ops Conference es un evento internacional de tecnología. Madrid 2026 está aplazado y no se celebrará del 19 al 21 de noviembre; Dubái 2026 continúa adelante. Nueva fecha de Madrid por confirmar.
+> X-Ops Conference es un evento internacional de tecnología. Madrid 2026 sigue aplazado (no se celebró del 19 al 21 de noviembre; nueva fecha por confirmar). Dubái 2026 se celebró el 30 de noviembre de 2026 y su agenda final está archivada; X-Ops Dubai 2027 se anuncia para finales de noviembre de 2027.
 
 ## About
 
 X-Ops Conference is an international technology conference held in Madrid, Spain, and Dubai, UAE. The event focuses on DevOps, DevSecOps, AIOps, MLOps, Platform Engineering, SRE, and Cybersecurity topics.
 
-- **Edition 2026**: Madrid · postponed (originally 19–21 November 2026; new dates TBC) | Dubai · one day, 30 November 2026, in5 Tech, Dubai Internet City
-- **Programme**: 11 accepted talks in one day (Dubai 2026)
+- **Edition 2026**: Madrid · postponed (originally 19–21 November 2026; new dates TBC) | Dubai · held on 30 November 2026 (one day, in5 Tech, Dubai Internet City)
+- **Next edition**: X-Ops Dubai 2027 · late November 2027 · Dubai (exact date TBC)
+- **Programme**: 10 accepted talks in one day (Dubai 2026, final agenda)
 - **Format**: one-day programme (30 November 2026), executive and technical talks in one room
 - **Attendees**: Dubai 2026 has a maximum of 90 attendees (one room); total Dubai attendance TBC (Madrid 2025: 300+ attendees)
 - **Rating**: 4.7/5 (2025 edition)
@@ -24,7 +25,8 @@ Phone: +34 744 644 873
 ## Events
 
 - [Home](https://xopsconference.com/)
-- [Dubai 2026 agenda](https://dubai.xopsconference.com/#agenda)
+- [X-Ops Dubai 2027 announcement](https://xopsconference.com/dubai)
+- [X-Ops Dubai 2026 archive (final agenda, speakers, sponsors)](https://xopsconference.com/dubai/2026)
 - [Speakers](https://xopsconference.com/#ponentes)
 - [Sponsorship](https://xopsconference.com/Sponsor)
 - [Startup Pack](https://xopsconference.com/startup-pack)
@@ -32,6 +34,7 @@ Phone: +34 744 644 873
 
 ## Past Editions
 
+- [X-Ops Dubai 2026 - Archive (agenda, speakers, sponsors)](https://xopsconference.com/dubai/2026)
 - [X-Ops Conference 2025 - Speakers](https://xopsconference.com/archive/2025/Speakers2025)
 - [X-Ops Conference 2025 - Agenda](https://xopsconference.com/archive/2025/Events2025)
 - [X-Ops Conference 2025 - Sponsors](https://xopsconference.com/archive/2025/Sponsor2025)

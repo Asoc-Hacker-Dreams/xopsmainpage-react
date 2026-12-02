@@ -470,7 +470,7 @@ describe('TG-48 ronda 4: el bloqueo sólo frena un segundo pedido gratuito', () 
 // enlaces de pago individuales (allowIndividualCheckout), que es por donde
 // paga de verdad quien acepta la solicitud.
 describe('Dubai: el CTA publico no abre el checkout', () => {
-  it('el CTA de Dubai lleva al formulario y no crea sesion de pago', async () => {
+  it('el CTA de Dubai lleva al anuncio de 2027 y no crea sesion de pago', async () => {
     assignMock.mockReset();
     triskelGateClient.createCheckout.mockReset();
 
@@ -480,7 +480,9 @@ describe('Dubai: el CTA publico no abre el checkout', () => {
     fireEvent.click(buy);
 
     await waitFor(() => expect(assignMock).toHaveBeenCalled(), { timeout: 4000 });
-    expect(assignMock).toHaveBeenCalledWith('/registro');
+    // El formulario de solicitud ya no existe: el CTA público de Dubái lleva
+    // al anuncio de 2027 (1-dic-2026).
+    expect(assignMock).toHaveBeenCalledWith('/dubai');
     // Y no se ha abierto ninguna sesion de pago.
     expect(triskelGateClient.createCheckout).not.toHaveBeenCalled();
   });
@@ -496,7 +498,7 @@ describe('Dubai: el CTA publico no abre el checkout', () => {
 
     // Se llega al formulario de checkout: no se redirige al formulario de solicitud.
     await screen.findByLabelText(/ticketModal\.checkout\.fullName/);
-    expect(assignMock).not.toHaveBeenCalledWith('/registro');
+    expect(assignMock).not.toHaveBeenCalledWith('/dubai');
   });
 });
 

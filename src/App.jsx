@@ -36,7 +36,6 @@ import TermsOfService from './pages/TermsOfService';
 import SpeakerPage from './pages/Speaker';
 import MyAgenda from './pages/MyAgenda';
 import TicketSuccess from './pages/TicketSuccess';
-import RegistrationForm from './pages/RegistrationForm';
 import PostEventPage from './pages/PostEventPage';
 import AnalyticsPage from './pages/Analytics';
 import NotFound from './components/NotFound';
@@ -49,6 +48,7 @@ import WalletLogin from './pages/wallet/WalletLogin';
 import WalletDashboard from './pages/wallet/WalletDashboard';
 import CheckoutCancel from './pages/tickets/CheckoutCancel';
 import CityEventPage from './pages/CityEventPage';
+import Dubai2026Archive from './pages/Dubai2026Archive';
 import MadridPostponementNotice from './components/MadridPostponementNotice';
 import StartupPack from './pages/StartupPack';
 import { getCityFromHostname, cityEvents } from './data/cityEvents';
@@ -68,10 +68,15 @@ function App() {
   const hostnameCity = getCityFromHostname(window.location.hostname);
   const routeCity = location.pathname === '/madrid' ? 'madrid' : location.pathname === '/dubai' ? 'dubai' : null;
   const activeCity = hostnameCity || routeCity;
-  const isCityPage = Boolean(activeCity) && ['/', '/madrid', '/dubai'].includes(location.pathname);
-  // La pagina de registro es una pantalla de captacion: sin hero de campana y
-  // sin el aviso de cookies en medio, que empuja a irse justo cuando la
-  // persona va a dar sus datos. El aviso sigue en el resto de la web.
+  // El archivo de Dubái 2026 (/dubai/2026) es pagina de ciudad en terminos de
+  // layout: sin el hero generico de la home, aunque el host principal no tenga
+  // ciudad activa.
+  const isArchivePage = location.pathname === '/dubai/2026';
+  const isCityPage = isArchivePage || (Boolean(activeCity) && ['/', '/madrid', '/dubai'].includes(location.pathname));
+  // La pagina de registro ya no existe: con el cierre de 2026 se retiro el
+  // formulario y /registro redirige al anuncio de 2027. La comprobacion se
+  // mantiene para que el cambio de ruta no llegue a pintar el hero ni el aviso
+  // de cookies de esa pantalla.
   const isRegistrationPage = location.pathname === '/registro' || location.pathname === '/registration';
   const { canPrompt, promptInstall } = usePWA();
   const [showCookiePreferences, setShowCookiePreferences] = useState(false);
@@ -123,7 +128,9 @@ function App() {
     setShowCookiePreferences(false);
   };
 
-  const isDubaiContext = activeCity === 'dubai' || location.pathname.startsWith('/events/x-ops-conference-dubai-2026');
+  const isDubaiContext = activeCity === 'dubai'
+    || isArchivePage
+    || location.pathname.startsWith('/events/x-ops-conference-dubai-2026');
 
   return (
   <HelmetProvider>
@@ -160,16 +167,17 @@ function App() {
                     {t('announcement.nav')}
                   </a>
                 ) : isCityPage ? (
-                  /* Dubai es de UN solo dia con un solo programa: el boton
-                     "SUMMIT" apuntaba a la seccion #summit, que ya no se pinta
-                     en Dubái, asi que era un enlace roto; y "CONFERENCE" y
-                     "AGENDA" iban los dos a #agenda. Ahora hay un unico
-                     "Programa" al programa. Madrid (aplazado, dos formatos)
-                     conserva su navegacion de cuatro entradas. */
-                  activeCity === 'dubai' ? (
+                  /* Dubái ya no tiene venta ni registro: el navbar lleva al
+                     anuncio de 2027, a su archivo de 2026 y a las secciones
+                     vivas de 2027 (newsletter y patrocinio). Los anclas
+                     #agenda/#ponentes de 2026 vivían en /dubai y han pasado a
+                     /dubai/2026. */
+                  isDubaiContext ? (
                     <>
-                      <a className="links px-4 fw-bold text-white" href="#agenda" style={{ marginTop: '10px', marginBottom: '10px', textDecoration: 'none' }}>{t('nav.program')}</a>
-                      <a className="links px-4 fw-bold text-white" href="#ponentes" style={{ marginTop: '10px', marginBottom: '10px', textDecoration: 'none' }}>{t('nav.speakers')}</a>
+                      <NavLink className={({ isActive }) => `links px-4 fw-bold text-white${isActive ? ' nav-link-active' : ''}`} to="/dubai" style={{ marginTop: '10px', marginBottom: '10px', textDecoration: 'none' }}>{t('nav.dubai2027')}</NavLink>
+                      <NavLink className={({ isActive }) => `links px-4 fw-bold text-white${isActive ? ' nav-link-active' : ''}`} to="/dubai/2026" style={{ marginTop: '10px', marginBottom: '10px', textDecoration: 'none' }}>{t('nav.dubai2026')}</NavLink>
+                      <NavLink className={({ isActive }) => `links px-4 fw-bold text-white${isActive ? ' nav-link-active' : ''}`} to="/dubai#newsletter" style={{ marginTop: '10px', marginBottom: '10px', textDecoration: 'none' }}>{t('nav.newsletter')}</NavLink>
+                      <NavLink className={({ isActive }) => `links px-4 fw-bold text-white${isActive ? ' nav-link-active' : ''}`} to="/dubai#patrocinio" style={{ marginTop: '10px', marginBottom: '10px', textDecoration: 'none' }}>{t('nav.sponsorship')}</NavLink>
                     </>
                   ) : (
                     <>
@@ -230,6 +238,16 @@ function App() {
               style={{ textDecoration: 'none', whiteSpace: 'nowrap', marginLeft: '10px' }}>
               {t('announcement.ctaDubai')}
             </a>
+          ) : isDubaiContext ? (
+          /* Contexto Dubái: sin venta de 2026. El CTA principal es la
+             suscripción a la newsletter de 2027. */
+          <Link
+            className="button menu-btn"
+            to="/dubai#newsletter"
+            style={{ textDecoration: 'none', whiteSpace: 'nowrap', marginLeft: "10px" }}
+          >
+            {t('nav.newsletter')}
+          </Link>
           ) : (
           <button
             className="button menu-btn"
@@ -299,8 +317,8 @@ function App() {
               rather than 404ing them. */}
           <Route path="/Sponsor" element={<Navigate to="/#patrocinio" replace />} />
           <Route path="/Patrocina" element={<Navigate to="/#patrocinio" replace />} />
-          <Route path="/summit" element={<Navigate to="/dubai#agenda" replace />} />
-          <Route path="/Summit" element={<Navigate to="/dubai#agenda" replace />} />
+          <Route path="/summit" element={<Navigate to="/dubai/2026#agenda" replace />} />
+          <Route path="/Summit" element={<Navigate to="/dubai/2026#agenda" replace />} />
 
           {/* Ticket purchasing now happens entirely through TicketModal
               (loads events/tickets directly from TriskelGate) rather than a
@@ -308,8 +326,12 @@ function App() {
               auto-open the modal instead of 404ing. */}
           <Route path="/tickets" element={<Navigate to="/?openTickets=1" replace />} />
           <Route path="/tickets/success" element={<TicketSuccess />} />
-          <Route path="/registro" element={<RegistrationForm />} />
-          <Route path="/registration" element={<RegistrationForm />} />
+          {/* Registro retirado con el cierre de Dubai 2026: el formulario ya
+              no existe y la venta de 2026 está cerrada. Los enlaces viejos van
+              al anuncio de 2027 en vez de caer en un 404 o en un formulario
+              muerto (su backend /api/registro ya no está desplegado). */}
+          <Route path="/registro" element={<Navigate to="/dubai" replace />} />
+          <Route path="/registration" element={<Navigate to="/dubai" replace />} />
 
           <Route path="/#ponentes" element={<Home />} />
 
@@ -327,7 +349,7 @@ function App() {
           <Route path="/archive/2023/Speakers2023" element={<Speakers2023 />} />
           
           {/* Agenda, Speaker, MyAgenda */}
-          <Route path="/agenda" element={<Navigate to="/dubai#agenda" replace />} />
+          <Route path="/agenda" element={<Navigate to="/dubai/2026#agenda" replace />} />
           <Route path="/speaker/:id" element={<SpeakerPage />} />
           <Route path="/mi-agenda" element={<MyAgenda />} />
 
@@ -365,17 +387,20 @@ function App() {
           {/* City event pages - host-aware routing */}
           <Route path="/madrid" element={<CityEventPage city="madrid" />} />
           <Route path="/dubai" element={<CityEventPage city="dubai" />} />
+          <Route path="/dubai/2026" element={<Dubai2026Archive />} />
 
           {/* X-Ops public ticket pages (legacy - redirect to city pages) */}
-          <Route path="/events/x-ops-conference-dubai-2026" element={<Navigate to="/dubai" replace />} />
-          <Route path="/events/x-ops-conference-dubai-2026/buy" element={<Navigate to="/?openTickets=1" replace />} />
+          <Route path="/events/x-ops-conference-dubai-2026" element={<Navigate to="/dubai/2026" replace />} />
+          {/* El link "buy" de 2026 ya no vende: la venta está cerrada y el
+              evento se celebró, así que va al anuncio de 2027. */}
+          <Route path="/events/x-ops-conference-dubai-2026/buy" element={<Navigate to="/dubai" replace />} />
 
           <Route path="/startup-pack" element={<StartupPack />} />
           <Route path="/startup-pack-application" element={<StartupPack />} />
 
           {/* Legacy routes - redirect to their current equivalents */}
           <Route path="/entradas" element={<Navigate to="/?openTickets=1" replace />} />
-          <Route path="/ponentes" element={<Navigate to="/dubai#ponentes" replace />} />
+          <Route path="/ponentes" element={<Navigate to="/dubai/2026#ponentes" replace />} />
           <Route path="/eventos-anteriores" element={<Navigate to="/archive/2025/Events2025" replace />} />
 
           <Route path="*" element={<NotFound />} />

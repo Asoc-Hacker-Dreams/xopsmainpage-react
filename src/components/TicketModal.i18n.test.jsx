@@ -322,14 +322,17 @@ describe('Dubai es un evento cerrado: el CTA no lleva al checkout', () => {
     expect(guarda).toBeGreaterThan(-1);
 
     const openCheckout = src.indexOf('const openCheckout =');
-    const bloque = src.slice(openCheckout, openCheckout + 1400);
+    // 2400: el comentario de la guarda (post-evento, 1-dic-2026) empujó
+    // setStep('checkout') más allá de los 1400 chars anteriores.
+    const bloque = src.slice(openCheckout, openCheckout + 2400);
     const iGuarda = bloque.indexOf("=== 'dubai'");
     const iStep = bloque.indexOf("setStep('checkout')");
     expect(iGuarda).toBeGreaterThan(-1);
     expect(iStep).toBeGreaterThan(-1);
     // La guarda va ANTES: siDubai, se sale del checkout.
     expect(iGuarda).toBeLessThan(iStep);
-    // Y redirige al formulario.
-    expect(bloque.slice(iGuarda, iStep)).toMatch(/\/registro/);
+    // Y sale hacia el anuncio de 2027: el formulario de solicitud de 2026 se
+    // retiró con el cierre de la edición (1-dic-2026).
+    expect(bloque.slice(iGuarda, iStep)).toMatch(/\/dubai/);
   });
 });

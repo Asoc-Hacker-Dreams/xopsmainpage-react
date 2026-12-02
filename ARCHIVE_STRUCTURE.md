@@ -112,3 +112,24 @@ To add a new year (e.g., 2026):
 - **Data-Driven**: JSON-based schedules are easy to update
 - **Scalable**: Simple to add new years following the same pattern
 - **SEO Friendly**: Each year has its own pages with proper metadata
+
+## Dubai 2026 (archivo de ciudad, ruta `/dubai/2026`)
+
+Dubai 2026 no sigue el patrón `src/pages/archive/<año>/` de Madrid: fue una
+jornada única (30-nov-2026) y su archivo es **una sola página de ciudad**,
+`src/pages/Dubai2026Archive.jsx`, montada en `/dubai/2026` (`src/App.jsx`).
+
+- Reutiliza los componentes de ciudad: `DubaiProgrammeTimeline` (agenda final),
+  `DubaiSpeakersGallery`, `DubaiSummitCompanies`, `DubaiSponsors2026` (Snyk y
+  Grayback) y `DubaiMediaPartners`.
+- Los datos viven en `src/data/dubai*2026.js` (agenda, sesiones, patrocinadores,
+  media partners). La agenda final **no** incluye las sesiones que no se
+  celebraron (Harmeet Singh y Tanvi Mittal, 1-dic-2026) y los huecos no se
+  rellenan con nada inventado.
+- Sin registro, sin venta y sin CTAs de compra: `/registro` y `/registration`
+  redirigen al anuncio de 2027.
+- El anuncio de la próxima edición vive en `src/pages/Dubai2027Page.jsx`
+  (`/dubai`). La fecha exacta de 2027 la fija Antonio en `src/data/dubai2027.js`;
+  hasta entonces solo se publica la ventana «Late November 2027».
+- Falta el álbum de fotos: cuando exista se añade una sección `#fotos` a
+  `Dubai2026Archive.jsx`.

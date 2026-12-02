@@ -1,0 +1,59 @@
+/* Formulario de suscripción a la newsletter de X-Ops Dubai 2027.
+   Mismo lenguaje visual que el resto de la página de ciudad
+   (variables --city-* definidas en CityEventPage.css). */
+.dubai-newsletter {
+  background: var(--city-surface);
+  border: 1px solid var(--city-line);
+  border-radius: 1.05rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+.dubai-newsletter__label {
+  display: block;
+  font: 700 .8rem/1.4 Lato, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--city-muted);
+  margin-bottom: .55rem;
+}
+.dubai-newsletter__row {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+.dubai-newsletter__row input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: .8rem .95rem;
+  border-radius: .6rem;
+  border: 1px solid var(--city-line);
+  background: var(--city-stage);
+  color: var(--city-ink);
+  font: 1rem/1.4 Lato, sans-serif;
+}
+.dubai-newsletter__row input:focus-visible {
+  outline: 3px solid var(--city-gold);
+  outline-offset: 1px;
+}
+.dubai-newsletter__row button {
+  padding: .8rem 1.4rem;
+  border: 0;
+  border-radius: .6rem;
+  background: var(--city-gold);
+  color: #0a0f2e;
+  font: 800 .92rem/1.2 Raleway, sans-serif;
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+.dubai-newsletter__row button:hover { filter: brightness(1.06); }
+.dubai-newsletter__note {
+  margin: .7rem 0 0;
+  font: .85rem/1.6 Lato, sans-serif;
+  color: var(--city-muted);
+  min-height: 1.4em;
+}
+.dubai-newsletter__alt {
+  margin: .45rem 0 0;
+  font: .85rem/1.6 Lato, sans-serif;
+  color: var(--city-muted);
+}
+.dubai-newsletter__alt a { color: var(--city-gold); }

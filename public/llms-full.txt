@@ -14,14 +14,15 @@ EDITIONS
 2025 (Second Edition): URJC Móstoles · 2 days · 3 tracks · 300+ attendees · 4.7/5
 2026: Madrid edition postponed (originally planned 19–21 November; replacement date TBC).
   Madrid postponement includes Summit, Conference, and BSides Madrid.
-  Dubai edition continues as a single day on 30 November 2026. Planned expansion: London (2027)
+  Dubai edition was held as a single day on 30 November 2026 (in5 Tech, Multi Functional Hall).
+  Planned expansion: London (2027); X-Ops Dubai 2027 announced for late November 2027 (exact date TBC)
 
-2026 EVENT DETAILS
-------------------
+2026 EVENT DETAILS (Dubai — held; archive at https://xopsconference.com/dubai/2026)
+------------------------------------------------------------------------------------
 Madrid: postponed. Dates and venues pending reprogramming; do not attend the original venues.
 Dubai: one day, Monday 30 November 2026, with executive and technical talks in one room.
-Dubai: in-person event in Dubai, UAE. Venue: in5 Tech, Dubai Internet City. Capacity up to 90 people.
-Programme status: 11 accepted talks in one day (30 November 2026), in one room, up to 90 people. Speakers are listed per talk on the agenda. All times Gulf Standard Time (UTC+4).
+Dubai: in-person event in Dubai, UAE. Venue: in5 Tech, Multi Functional Hall, Dubai Internet City. Capacity up to 90 people.
+Programme status: 10 accepted talks in one day (30 November 2026, final agenda), in one room, up to 90 people. Speakers are listed per talk on the agenda. All times Gulf Standard Time (UTC+4).
 Expected attendees: Dubai 2026 has a maximum of 90 attendees (one room); total Dubai attendance TBC (Madrid 2025: 300+ attendees)
 Tracks: DevSecOps, Platform Engineering, AIOps/MLOps, SRE, Ciberseguridad
 

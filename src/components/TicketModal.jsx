@@ -443,16 +443,17 @@ const TicketModal = ({ show, onHide, allowIndividualCheckout = false }) => {
       xops_edition: editionFromEvent(event, window.location.hostname) || 'madrid',
     });
 
-    // Dubái: el evento es CERRADO y por invitación. No hay checkout abierto:
-    // quien quiere entrar pide la entrada en el formulario, el equipo revisa la
-    // solicitud y le envía un enlace de pago individual. Abrir Stripe aquí
-    // convertiría el evento en una venta pública, que es justo lo que se
-    // quiere evitar (y lo que la DET trata como ticketed con permiso).
+    // Dubái: el evento es CERRADO y por invitación. No hay checkout abierto
+    // (quien paga lo hace con el enlace individual) y el formulario de
+    // solicitud se retiró con el cierre de 2026: el CTA público lleva al
+    // anuncio de Dubái 2027 en vez de servir un formulario muerto. Abrir
+    // Stripe aquí convertiría el evento en una venta pública, que es justo lo
+    // que se quiere evitar (y lo que la DET trata como ticketed con permiso).
     // Se mide igual el 'select_item' de GA4 antes de salir, para no perder la
     // métrica de interés.
     if (!fromIndividualLink && !allowIndividualCheckout
         && editionFromEvent(event, '') === 'dubai') {
-      window.location.assign('/registro');
+      window.location.assign('/dubai');
       return;
     }
     discountValidationNonce.current += 1;

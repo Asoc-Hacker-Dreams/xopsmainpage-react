@@ -17,8 +17,9 @@ describe.each([
     expect(text).toMatch(/Madrid, Spain,? and\s+Dubai, UAE/);
   });
 
-  it('states the single-day programme figures: 11 accepted talks on 30 November, venue in5 Tech', () => {
-    expect(text).toMatch(/11 accepted talks in one day/);
+  it('states the single-day programme figures: 10 accepted talks on 30 November, venue in5 Tech', () => {
+    // 1-dic-2026 (post-evento): Harmeet Singh no asistió -> la agenda final tiene 10 charlas.
+    expect(text).toMatch(/10 accepted talks in one day/);
     expect(text).toMatch(/30 November 2026/);
     // La sede de Dubái está confirmada (in5 Tech, Dubai Internet City; 27-nov-2026): el fichero
     // llms.txt NO debe anunciar una sede que ya no existe.

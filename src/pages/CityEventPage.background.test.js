@@ -5,9 +5,17 @@ import es from '../i18n/locales/es.json';
 import en from '../i18n/locales/en.json';
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
-const PAGE = fs.readFileSync(path.join(HERE, 'CityEventPage.jsx'), 'utf8');
 const CSS = fs.readFileSync(path.join(HERE, 'CityEventPage.css'), 'utf8');
 const ASSETS = path.join(HERE, '..', 'assets');
+const read = (rel) => fs.readFileSync(path.join(HERE, rel), 'utf8');
+
+// La foto de Dubái vive ahora en las dos pantallas de la ciudad: el anuncio de
+// 2027 (/dubai) y el archivo de 2026 (/dubai/2026). CityEventPage es un dispatch
+// (Madrid aplazado / Dubái 2027) y ya no pinta contenido de 2026.
+const PAGES = [
+  ['Dubai2027Page.jsx', read('./Dubai2027Page.jsx')],
+  ['Dubai2026Archive.jsx', read('./Dubai2026Archive.jsx')],
+];
 
 /**
  * El fondo de Dubái (26-nov-2026, Antonio por audio):
@@ -25,10 +33,10 @@ const ASSETS = path.join(HERE, '..', 'assets');
  *     bundler no permite derivar las URLs de los otros (mismo bug que
  *    “为什么 no se veía el logo”).
  */
-describe('el fondo de Dubái', () => {
+describe.each(PAGES)('el fondo de Dubái en %s', (_name, PAGE) => {
   it('la foto se pinta DENTRO del hero, no en el <main>', () => {
     const iHero = PAGE.indexOf('className="city-hero"');
-    const iPicture = PAGE.indexOf('{city === \'dubai\' && dubaiSkylinePicture}');
+    const iPicture = PAGE.indexOf('{dubaiSkylinePicture}');
     expect(iHero).toBeGreaterThan(-1);
     expect(iPicture).toBeGreaterThan(-1);
     // La foto va despues de abrir el hero: esta dentro.
@@ -39,7 +47,7 @@ describe('el fondo de Dubái', () => {
 
   it('la foto se sirve en un <picture> con las tres versiones', () => {
     // Un pseudo-elemento no puede servir varias versiones con type(): eso es
-    // image-set(), no background-image.
+    // image-set(), no de background-image.
     expect(PAGE).toContain('<picture className="city-hero__photo"');
     expect(PAGE).toContain('type="image/avif"');
     expect(PAGE).toContain('type="image/webp"');
@@ -56,7 +64,9 @@ describe('el fondo de Dubái', () => {
     expect(PAGE).toContain("import dubaiSkylineAvif from '../assets/dubai-skyline.avif'");
     expect(PAGE).toContain("import dubaiSkylineWebp from '../assets/dubai-skyline.webp'");
   });
+});
 
+describe('los ficheros de la foto de Dubái', () => {
   it('los tres ficheros existen y no son desmesurados', () => {
     for (const f of ['dubai-skyline.jpg', 'dubai-skyline.avif', 'dubai-skyline.webp']) {
       const p = path.join(ASSETS, f);
@@ -65,7 +75,9 @@ describe('el fondo de Dubái', () => {
       expect(fs.statSync(p).size, `${f} pesa demasiado`).toBeLessThan(350 * 1024);
     }
   });
+});
 
+describe('presentación del fondo de Dubái', () => {
   it('la foto lleva un velo de contraste para el texto', () => {
     // Sin el velo, el texto blanco compite con la foto.
     expect(CSS).toMatch(/\.city-page--dubai \.city-hero::after \{[^}]*linear-gradient/);
@@ -75,8 +87,10 @@ describe('el fondo de Dubái', () => {
 
   it('Madrid NO lleva la foto de Dubái', () => {
     // La foto es solo de Dubái: Madrid tiene su propia pagina y esta aplazada.
-    expect(PAGE).toContain("{city === 'dubai' && dubaiSkylinePicture}");
-    expect(PAGE).not.toMatch(/city-page--madrid[^{]*\{[^}]*dubaiSkyline/);
+    const city = read('./CityEventPage.jsx');
+    expect(city).not.toContain('dubaiSkyline');
+    const cssSinComentarios = CSS.replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(cssSinComentarios).not.toMatch(/\.city-page--madrid[^{]*\{[^}]*dubai-skyline/);
   });
 
   it('en vertical (movil) el encuadre se ajusta para que se vea la torre', () => {
