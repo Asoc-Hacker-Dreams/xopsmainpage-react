@@ -27,6 +27,15 @@ const dubaiSkylinePicture = (
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
+ * Compone el mailto de alta en la newsletter. El asunto y el cuerpo (que
+ * llevan el correo tecleado) pasan siempre por encodeURIComponent: una
+ * dirección con metacaracteres (&, ?, #, <, >) no puede inyectar otro
+ * parámetro ni romper la URL. `to` es una constante del fichero de datos.
+ */
+export const buildNewsletterMailto = ({ to, subject, body }) =>
+  `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+/**
  * «Dubai 2026 in numbers»: SOLO cifras derivadas de los propios datos del repo
  * (agenda, ponentes, patrocinadores y media partners publicados). Las cifras de
  * asistencia, impacto o facturación NO están aquí: son las que Antonio tiene que
@@ -72,9 +81,11 @@ const Dubai2027Page = () => {
     // Sin backend público de newsletter todavía (listmonk solo en la tailnet):
     // el alta sale como correo predirigido a info@ con el email tecleado, para
     // que ninguna solicitud se pierda. Ver dubai2027.js (newsletter.to).
-    const subject = encodeURIComponent(t('dubai2027.newsletter.mailSubject'));
-    const body = encodeURIComponent(t('dubai2027.newsletter.mailBody', { email: value }));
-    window.location.href = `mailto:${dubai2027.newsletter.to}?subject=${subject}&body=${body}`;
+    window.location.href = buildNewsletterMailto({
+      to: dubai2027.newsletter.to,
+      subject: t('dubai2027.newsletter.mailSubject'),
+      body: t('dubai2027.newsletter.mailBody', { email: value }),
+    });
     setStatus('ok');
   };
 

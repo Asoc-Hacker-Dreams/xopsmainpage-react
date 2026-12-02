@@ -1,8 +1,8 @@
 import { describe, expect, test, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import Dubai2027Page from './Dubai2027Page';
+import Dubai2027Page, { buildNewsletterMailto } from './Dubai2027Page';
 import Dubai2026Archive from './Dubai2026Archive';
 import { dubai2027 } from '../data/dubai2027';
 import { dubaiSponsors2026 } from '../data/dubaiSponsors2026';
@@ -92,6 +92,24 @@ describe('X-Ops Dubai 2027 (/dubai)', () => {
     expect(container.textContent).not.toMatch(/attendees? (came|present)|asistentes (asistieron|presentes)/i);
   });
 
+  test('the newsletter mailto encodes the typed address (no parameter injection)', () => {
+    // R3: un correo con metacaracteres no puede añadir parámetros ni romper la
+    // URL; asunto y cuerpo tienen que volver intactos al decodificarse.
+    const email = 'pepe+news&<script>?x=1@example.com';
+    const body = `Hello, subscribe me: ${email}`;
+    const href = buildNewsletterMailto({
+      to: dubai2027.newsletter.to,
+      subject: 'Subscribe me to the X-Ops newsletter',
+      body,
+    });
+    expect(href.startsWith(`mailto:${dubai2027.newsletter.to}?`)).toBe(true);
+    expect(href).not.toMatch(/[<>"]/);
+    const params = new URLSearchParams(href.split('?')[1]);
+    expect([...params.keys()].sort()).toEqual(['body', 'subject']);
+    expect(params.get('body')).toBe(body);
+    expect(params.get('subject')).toBe('Subscribe me to the X-Ops newsletter');
+  });
+
   test('never links to the retired registration or to ticket purchase', () => {
     const { container } = renderPage(<Dubai2027Page />);
     const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href'));
@@ -135,6 +153,25 @@ describe('X-Ops Dubai 2026 archive (/dubai/2026)', () => {
     expect(container.querySelector('.dubai-programme__calendar-button')).toBeNull();
     expect(container.textContent).not.toContain(en.cityEvent.dubaiProgramme.downloadCalendar);
     expect(container.textContent).not.toMatch(/timings may change|will be announced|to be announced/i);
+  });
+
+  test('the archive JSON-LD only exposes public fields', async () => {
+    renderPage(<Dubai2026Archive />);
+    await waitFor(() => {
+      expect(document.querySelector('script[type="application/ld+json"]')).toBeTruthy();
+    });
+    const events = [...document.querySelectorAll('script[type="application/ld+json"]')]
+      .map((node) => { try { return JSON.parse(node.textContent); } catch { return null; } })
+      .filter(Boolean);
+    const archive = events.find((node) => node.name === 'X-Ops Dubai 2026');
+    expect(archive, 'falta el JSON-LD del archivo').toBeTruthy();
+    const raw = JSON.stringify(archive);
+    // Ningún correo (ni de ponentes ni de organizadores) y ningún dato de las
+    // sesiones que no se celebraron.
+    expect(raw).not.toMatch(/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/);
+    expect(raw).not.toMatch(/b29d5315|1318615|Harmeet|Tanvi/);
+    expect(archive.startDate).toMatch(/^2026-11-30/);
+    expect(archive.performer.every((person) => person['@type'] === 'Person' && person.name)).toBe(true);
   });
 
   test('has no registration, ticket or purchase CTA', () => {
