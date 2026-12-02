@@ -21,9 +21,9 @@ EDITIONS
 ------------------------------------------------------------------------------------
 Madrid: postponed. Dates and venues pending reprogramming; do not attend the original venues.
 Dubai: one day, Monday 30 November 2026, with executive and technical talks in one room.
-Dubai: in-person event in Dubai, UAE. Venue: in5 Tech, Multi Functional Hall, Dubai Internet City. Capacity up to 90 people.
-Programme status: 10 accepted talks in one day (30 November 2026, final agenda), in one room, up to 90 people. Speakers are listed per talk on the agenda. All times Gulf Standard Time (UTC+4).
-Expected attendees: Dubai 2026 has a maximum of 90 attendees (one room); total Dubai attendance TBC (Madrid 2025: 300+ attendees)
+Dubai: in-person event in Dubai, UAE. Venue: in5 Tech, Multi Functional Hall, Dubai Internet City. Open-door workshop format.
+Programme status: 10 accepted talks in one day (30 November 2026, final agenda), in one room, in an open-door workshop format. Speakers are listed per talk on the agenda. All times Gulf Standard Time (UTC+4).
+Attendees: Dubai 2026 was an open-door workshop format in one room; no attendance figure is published (Madrid 2025: 300+ attendees)
 Tracks: DevSecOps, Platform Engineering, AIOps/MLOps, SRE, Ciberseguridad
 
 SPONSORSHIP

@@ -39,9 +39,11 @@ export const buildNewsletterMailto = ({ to, subject, body }) =>
  * «Dubai 2026 in numbers»: SOLO cifras derivadas de los propios datos del repo
  * (agenda, ponentes, patrocinadores y media partners publicados). Las cifras de
  * asistencia, impacto o facturación NO están aquí: son las que Antonio tiene que
- * confirmar antes de publicarse (no se inventan números).
+ * confirmar antes de publicarse (no se inventan números). Antonio (2-dic): sin
+ * cifra de asistencia ni de aforo; se destaca el formato taller a puertas abiertas.
  */
 const useDubai2026Numbers = () => {
+  const { t } = useTranslation();
   const items = dubaiProgramme2026.items;
   const first = items[0];
   const last = items[items.length - 1];
@@ -50,7 +52,7 @@ const useDubai2026Numbers = () => {
     { key: 'speakers', value: String(Object.keys(dubaiSpeakers2026).length) },
     { key: 'days', value: '01' },
     { key: 'programme', value: `${first.start}–${last.end}` },
-    { key: 'capacity', value: String(dubaiProgramme2026.capacity) },
+    { key: 'format', value: t('dubai2027.numbers.formatValue') },
     { key: 'sponsors', value: String(dubaiSponsors2026.length) },
     { key: 'mediaPartners', value: String(dubaiMediaPartners2026.length) },
   ];

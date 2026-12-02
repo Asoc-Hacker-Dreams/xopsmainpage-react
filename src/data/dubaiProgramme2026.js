@@ -18,7 +18,6 @@ export const dubaiProgramme2026 = {
   "date": "2026-11-30",
   "title": "X-Ops Dubai 2026",
   "venue": "in5 Tech, Dubai Internet City",
-  "capacity": 90,
   "items": [
     { "start": "09:00", "end": "09:15", "type": "opening", "topic": { "en": "Opening", "es": "Apertura" }, "details": { "en": "Welcome and X-Ops objectives.", "es": "Bienvenida y objetivos de X-Ops." } },
     { "start": "09:15", "end": "09:45", "type": "talk", "sessionId": "1341342" },
@@ -38,7 +37,7 @@ export const dubaiProgramme2026 = {
     { "start": "17:30", "end": "17:45", "type": "closing", "topic": { "en": "Closing and Daedoryx presentation", "es": "Clausura y presentación de Daedoryx" }, "details": { "en": "Closing remarks and Daedoryx presentation by Antonio Juanilla.", "es": "Cierre y presentación de Daedoryx a cargo de Antonio Juanilla." } }
   ],
   "disclaimer": {
-    "en": "Ten accepted talks on one day, in one room (up to 90 attendees). Final programme of Monday 30 November 2026: sessions that did not take place are not listed. All times GST (UTC+4).",
-    "es": "Diez charlas aceptadas en una única jornada, en una sala (hasta 90 asistentes). Programa final del lunes 30 de noviembre de 2026: las sesiones que no se celebraron no figuran en la lista. Horarios GST (UTC+4)."
+    "en": "Ten accepted talks on one day, in one room, in an open-door workshop format. Final programme of Monday 30 November 2026: sessions that did not take place are not listed. All times GST (UTC+4).",
+    "es": "Diez charlas aceptadas en una única jornada, en una sala, en formato taller a puertas abiertas. Programa final del lunes 30 de noviembre de 2026: las sesiones que no se celebraron no figuran en la lista. Horarios GST (UTC+4)."
   }
 };
