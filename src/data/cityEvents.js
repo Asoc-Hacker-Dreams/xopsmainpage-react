@@ -55,6 +55,16 @@ export const cityEvents = {
   },
 };
 
+// Estados que ya no son una edición "próxima": aplazada (sin fecha firme) o celebrada.
+const NON_UPCOMING_STATUSES = ['postponed', 'held'];
+
+/** true si la edición tiene fecha firme, no está aplazada/celebrada y empieza en el futuro. */
+export const isUpcomingEdition = (city, now = Date.now()) => {
+  if (!city?.startDate) return false;
+  if (NON_UPCOMING_STATUSES.includes(city.status)) return false;
+  return new Date(city.startDate).getTime() > now;
+};
+
 export const getCityFromHostname = (hostname = '') => {
   const normalizedHostname = hostname.toLowerCase().split(':')[0];
   return Object.values(cityEvents).find((event) => event.hostname === normalizedHostname)?.slug || null;

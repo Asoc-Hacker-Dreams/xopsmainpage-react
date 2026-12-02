@@ -32,7 +32,7 @@ const VenueRow = ({ label, name, dates, venue }) => (
 
 // singleVenue: la edición es UNA sola jornada con una sola sede (Dubái desde el
 // 25-nov-2026). En ese caso se pinta un único bloque de sede en vez de dos.
-const CityCard = ({ flagEmoji, dates, year, title, city, summit, conference, narrative, badges, ctaLabel, ctaTo, agendaLabel, agendaTo, targetDate, singleVenue = false }) => (
+const CityCard = ({ flagEmoji, dates, year, title, city, summit, conference, narrative, badges, ctaLabel, ctaTo, agendaLabel, agendaTo, singleVenue = false }) => (
   <div style={{
       background: '#16213e',
       borderRadius: '14px',
@@ -79,8 +79,6 @@ const CityCard = ({ flagEmoji, dates, year, title, city, summit, conference, nar
       <p style={{ color: '#8892a0', fontSize: '0.875rem', lineHeight: 1.7, marginBottom: '24px', flex: 1 }}>
         {narrative}
       </p>
-
-      {/* Countdown */}
 
       {/* Badges */}
       <div style={{ marginBottom: '24px' }}>
