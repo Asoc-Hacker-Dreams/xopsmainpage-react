@@ -175,13 +175,14 @@ const Dubai2027Page = () => {
                   if (status !== 'idle') setStatus('idle');
                 }}
                 aria-describedby="newsletter-note"
+                aria-invalid={status === 'error' ? 'true' : undefined}
                 required
               />
               <button type="submit">{t('dubai2027.newsletter.cta')}</button>
             </div>
             <p className="dubai-newsletter__note" id="newsletter-note" aria-live="polite">
               {status === 'error' && t('dubai2027.newsletter.invalid')}
-              {status === 'ok' && t('dubai2027.newsletter.opened')}
+              {status === 'ok' && `${t('dubai2027.newsletter.opened')} `}
               {(status === 'idle' || status === 'ok') && t('dubai2027.newsletter.note')}
             </p>
             <p className="dubai-newsletter__alt">

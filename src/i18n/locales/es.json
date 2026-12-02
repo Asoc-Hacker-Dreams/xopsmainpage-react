@@ -87,7 +87,7 @@
     "dubaiSpeakers": {
       "kicker": "CONOCE A LOS PONENTES",
       "title": "Ponentes de Dubái 2026",
-      "intro": "Las sesiones aceptadas para Dubái ya incluyen títulos originales, horarios, fotografías y perfiles profesionales. Panelistas y facilitadores de mesas son roles aparte y opcionales, y se anunciarán tras su aceptación.",
+      "intro": "Las sesiones de Dubái, con sus títulos originales, horarios, fotografías y perfiles profesionales.",
       "summit": "Ponentes",
       "conference": "Ponentes de la Conference",
       "speakerCount": "{{count}} ponentes",
@@ -95,14 +95,14 @@
       "viewBio": "Biografía del ponente"
     },
     "dubaiProgramme": {
-      "summitDisclaimer": "Las charlas aceptadas aparecen con sus ponentes y duraciones originales. Los horarios pueden cambiar. Horarios GST (UTC+4).",
+      "summitDisclaimer": "Las charlas aparecen con sus ponentes y duraciones originales, tal como estaban programadas ese día. Horarios GST (UTC+4).",
       "facilitatorPending": "Facilitador(es) de mesa por confirmar",
       "panelPending": "Panelistas y moderación por confirmar",
       "hostPending": "Anfitrión de la sesión por confirmar",
       "profileLink": "Perfil del ponente",
       "viewProfileOf": "Ver perfil profesional de {{name}}",
       "viewAbstract": "Leer descripción completa",
-      "sessionInSpanish": "Charla presentada en español. Cualquier cambio de idioma se anunciará.",
+      "sessionInSpanish": "Charla presentada en español.",
       "duration": "{{count}} min",
       "talkCount_one": "{{count}} charla aceptada",
       "talkCount_other": "{{count}} charlas aceptadas",
@@ -215,7 +215,7 @@
     "mediaPartners": {
       "kicker": "Medios oficiales",
       "title": "Media Partners",
-      "intro": "X-Ops Dubái 2026 colabora con medios de referencia mediante acuerdos recíprocos no pagados: nos ayudan a difundir el evento y sus logotipos enlazan a sus sitios oficiales.",
+      "intro": "X-Ops Dubái 2026 colaboró con medios de referencia mediante acuerdos recíprocos no pagados: nos ayudaron a difundir el evento y sus logotipos enlazan a sus sitios oficiales.",
       "visitWebsite": "Visitar el sitio de {{partner}}",
       "coverage": "Cobertura",
       "disclaimer": "Acuerdos de medios recíprocos y no pagados. Los logotipos enlazan al sitio oficial de cada medio."
@@ -1078,7 +1078,7 @@
     "numbers": {
       "kicker": "Mirando atrás",
       "title": "Dubái 2026 en cifras",
-      "text": "La primera edición de X-Ops en Dubái, el 30 de noviembre de 2026. Estas cifras salen del programa publicado.",
+      "text": "La primera edición de X-Ops en Dubái, el 30 de noviembre de 2026. Estas cifras salen del programa, los ponentes y los partners publicados.",
       "items": {
         "talks": "charlas aceptadas",
         "speakers": "ponentes",

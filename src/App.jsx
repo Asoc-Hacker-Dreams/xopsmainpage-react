@@ -66,13 +66,16 @@ function App() {
   const location = useLocation();
   const navigate = useNavigate();
   const hostnameCity = getCityFromHostname(window.location.hostname);
-  const routeCity = location.pathname === '/madrid' ? 'madrid' : location.pathname === '/dubai' ? 'dubai' : null;
+  // Sin barra final: nginx redirige /dubai/2026 a /dubai/2026/ (directorio
+  // prerenderizado) y react-router casa ambas, asi que el layout tambien.
+  const cityPath = location.pathname.replace(/\/+$/, '') || '/';
+  const routeCity = cityPath === '/madrid' ? 'madrid' : cityPath === '/dubai' ? 'dubai' : null;
   const activeCity = hostnameCity || routeCity;
   // El archivo de Dubái 2026 (/dubai/2026) es pagina de ciudad en terminos de
   // layout: sin el hero generico de la home, aunque el host principal no tenga
   // ciudad activa.
-  const isArchivePage = location.pathname === '/dubai/2026';
-  const isCityPage = isArchivePage || (Boolean(activeCity) && ['/', '/madrid', '/dubai'].includes(location.pathname));
+  const isArchivePage = cityPath === '/dubai/2026';
+  const isCityPage = isArchivePage || (Boolean(activeCity) && ['/', '/madrid', '/dubai'].includes(cityPath));
   // La pagina de registro ya no existe: con el cierre de 2026 se retiro el
   // formulario y /registro redirige al anuncio de 2027. La comprobacion se
   // mantiene para que el cambio de ruta no llegue a pintar el hero ni el aviso
@@ -174,10 +177,14 @@ function App() {
                      /dubai/2026. */
                   isDubaiContext ? (
                     <>
-                      <NavLink className={({ isActive }) => `links px-4 fw-bold text-white${isActive ? ' nav-link-active' : ''}`} to="/dubai" style={{ marginTop: '10px', marginBottom: '10px', textDecoration: 'none' }}>{t('nav.dubai2027')}</NavLink>
+                      {/* `end` en /dubai: sin él también se marcaría activo en /dubai/2026.
+                          Newsletter y Patrocinio son anclas de /dubai: con NavLink
+                          (que ignora el hash) quedarían marcadas a la vez que
+                          "Dubai 2027", con tres aria-current="page" en pantalla. */}
+                      <NavLink end className={({ isActive }) => `links px-4 fw-bold text-white${isActive ? ' nav-link-active' : ''}`} to="/dubai" style={{ marginTop: '10px', marginBottom: '10px', textDecoration: 'none' }}>{t('nav.dubai2027')}</NavLink>
                       <NavLink className={({ isActive }) => `links px-4 fw-bold text-white${isActive ? ' nav-link-active' : ''}`} to="/dubai/2026" style={{ marginTop: '10px', marginBottom: '10px', textDecoration: 'none' }}>{t('nav.dubai2026')}</NavLink>
-                      <NavLink className={({ isActive }) => `links px-4 fw-bold text-white${isActive ? ' nav-link-active' : ''}`} to="/dubai#newsletter" style={{ marginTop: '10px', marginBottom: '10px', textDecoration: 'none' }}>{t('nav.newsletter')}</NavLink>
-                      <NavLink className={({ isActive }) => `links px-4 fw-bold text-white${isActive ? ' nav-link-active' : ''}`} to="/dubai#patrocinio" style={{ marginTop: '10px', marginBottom: '10px', textDecoration: 'none' }}>{t('nav.sponsorship')}</NavLink>
+                      <Link className="links px-4 fw-bold text-white" to="/dubai#newsletter" style={{ marginTop: '10px', marginBottom: '10px', textDecoration: 'none' }}>{t('nav.newsletter')}</Link>
+                      <Link className="links px-4 fw-bold text-white" to="/dubai#patrocinio" style={{ marginTop: '10px', marginBottom: '10px', textDecoration: 'none' }}>{t('nav.sponsorship')}</Link>
                     </>
                   ) : (
                     <>

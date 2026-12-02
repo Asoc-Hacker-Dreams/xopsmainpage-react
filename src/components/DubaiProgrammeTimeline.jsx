@@ -5,7 +5,7 @@ import DubaiSpeakerPortrait from './DubaiSpeakerPortrait';
 import { downloadDubaiIcs } from '../utils/dubaiCalendar';
 import './DubaiProgrammeTimeline.css';
 
-const DubaiProgrammeTimeline = ({ sessions, variant = 'conference' }) => {
+const DubaiProgrammeTimeline = ({ sessions, variant = 'conference', showCalendar = true }) => {
   const { t, i18n } = useTranslation();
   const language = i18n.language?.startsWith('es') ? 'es' : 'en';
   const isSummit = variant === 'summit';
@@ -26,9 +26,11 @@ const DubaiProgrammeTimeline = ({ sessions, variant = 'conference' }) => {
           <p className="dubai-programme__timezone">{t('cityEvent.dubaiProgramme.timezone')}</p>
           <p className="dubai-programme__count">{t('cityEvent.dubaiProgramme.talkCount', { count: sessionCount })}</p>
         </div>
-        <button type="button" className="dubai-programme__calendar-button" onClick={downloadAgenda}>
-          <span aria-hidden="true">↓</span> {t('cityEvent.dubaiProgramme.downloadCalendar')}
-        </button>
+        {showCalendar && (
+          <button type="button" className="dubai-programme__calendar-button" onClick={downloadAgenda}>
+            <span aria-hidden="true">↓</span> {t('cityEvent.dubaiProgramme.downloadCalendar')}
+          </button>
+        )}
       </div>
       <p className="dubai-programme__disclaimer" role="note">
         {t(isSummit ? 'cityEvent.dubaiProgramme.summitDisclaimer' : 'cityEvent.dubaiProgramme.disclaimer')}
@@ -136,6 +138,8 @@ DubaiProgrammeTimeline.propTypes = {
     details: PropTypes.shape({ en: PropTypes.string.isRequired, es: PropTypes.string.isRequired }),
   })).isRequired,
   variant: PropTypes.oneOf(['summit', 'conference']),
+  // El archivo de un evento ya celebrado no ofrece "añadir al calendario".
+  showCalendar: PropTypes.bool,
 };
 
 export default DubaiProgrammeTimeline;

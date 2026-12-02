@@ -125,7 +125,7 @@ const Dubai2026Archive = () => {
             <h2 id="agenda-title">{t('cityEvent.summit.agendaTitle')}</h2>
             <p>{t('cityEvent.summit.agendaSubtitle')}</p>
           </div>
-          <DubaiProgrammeTimeline sessions={dubaiProgramme2026.items} variant="summit" />
+          <DubaiProgrammeTimeline sessions={dubaiProgramme2026.items} variant="summit" showCalendar={false} />
         </div>
       </section>
 

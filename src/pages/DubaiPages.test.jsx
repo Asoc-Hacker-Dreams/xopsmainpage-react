@@ -1,5 +1,5 @@
 import { describe, expect, test, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Dubai2027Page from './Dubai2027Page';
@@ -63,6 +63,15 @@ describe('X-Ops Dubai 2027 (/dubai)', () => {
     expect(screen.getByRole('link', { name: en.dubai2027.recap.cta })).toBeTruthy();
   });
 
+  test('newsletter rejects an invalid email and flags the field', () => {
+    renderPage(<Dubai2027Page />);
+    const input = screen.getByLabelText(en.dubai2027.newsletter.label);
+    fireEvent.change(input, { target: { value: 'not-an-email' } });
+    fireEvent.click(screen.getByRole('button', { name: en.dubai2027.newsletter.cta }));
+    expect(screen.getByText(en.dubai2027.newsletter.invalid)).toBeTruthy();
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+  });
+
   test('does not render the CFP block while Sessionize 2027 is closed', () => {
     const { container } = renderPage(<Dubai2027Page />);
     expect(dubai2027.cfp.open).toBe(false);
@@ -119,6 +128,13 @@ describe('X-Ops Dubai 2026 archive (/dubai/2026)', () => {
     // celebradas (Harmeet y Tanvi) sin nombrar a nadie.
     expect(container.textContent).toMatch(/sessions that did not take place are not listed/i);
     expect(container.textContent).not.toMatch(/Harmeet|Tanvi/);
+  });
+
+  test('reads as a past event: no add-to-calendar button, no "may change" or "to be announced" copy', () => {
+    const { container } = renderPage(<Dubai2026Archive />);
+    expect(container.querySelector('.dubai-programme__calendar-button')).toBeNull();
+    expect(container.textContent).not.toContain(en.cityEvent.dubaiProgramme.downloadCalendar);
+    expect(container.textContent).not.toMatch(/timings may change|will be announced|to be announced/i);
   });
 
   test('has no registration, ticket or purchase CTA', () => {

@@ -45,6 +45,11 @@
   cursor: pointer;
 }
 .dubai-newsletter__row button:hover { filter: brightness(1.06); }
+.dubai-newsletter__row button:focus-visible {
+  outline: 3px solid var(--city-ink);
+  outline-offset: 2px;
+}
+.dubai-newsletter__row input[aria-invalid="true"] { border-color: #ff8a8a; }
 .dubai-newsletter__note {
   margin: .7rem 0 0;
   font: .85rem/1.6 Lato, sans-serif;
