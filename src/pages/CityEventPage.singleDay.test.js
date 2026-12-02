@@ -111,6 +111,18 @@ describe('Dubái: archivo 2026 + anuncio 2027 (1-dic-2026)', () => {
     expect(bloqueBoton.slice(0, finBloque)).not.toContain('setShowTicketModal');
   });
 
+  it('la portada no ofrece compra de entradas mientras no haya venta abierta', () => {
+    // Copilot (PR #234, high): el CTA raíz abría el modal con el evento de
+    // Dubái 2026, ya celebrado. El único disparador del modal que queda es
+    // ?openTickets=1 (la ruta /tickets), no un botón público.
+    expect(APP).not.toContain('onClick={() => setShowTicketModal(true)}');
+    expect(APP).toContain('<Link to="/dubai" className="btn-hero-primary">');
+    expect(APP).toContain("{t('announcement.ctaDubai')}");
+    // Y el CTA del navbar genérico tampoco vende: lleva al anuncio de 2027.
+    const bloque = APP.slice(APP.indexOf(') : (', APP.indexOf('nav.dubai2027')));
+    expect(bloque).toContain('to="/dubai"');
+  });
+
   it('la fecha de Dubái 2027 se publica como ventana, sin día inventado', () => {
     for (const loc of [es, en]) {
       expect(loc.dubai2027.intro.title).toMatch(/November 2027|noviembre de 2027/i);

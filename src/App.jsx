@@ -256,13 +256,19 @@ function App() {
             {t('nav.newsletter')}
           </Link>
           ) : (
-          <button
+          /* No hay ninguna venta abierta: Dubái 2026 se celebró y Madrid está
+             aplazado, así que el CTA de entradas de la home llevaría a un
+             modal con la venta cerrada del evento de 2026 (Copilot, high en
+             el PR #234). Se apunta al anuncio de 2027; el modal sigue
+             accesible por /tickets y por ?openTickets=1. Cuando abra una
+             venta nueva, aquí vuelve el botón de entradas. */
+          <Link
             className="button menu-btn"
-            style={{ textDecoration: 'none', whiteSpace: 'nowrap', marginLeft: "10px", cursor: 'pointer' }}
-            onClick={() => setShowTicketModal(true)}
+            to="/dubai"
+            style={{ textDecoration: 'none', whiteSpace: 'nowrap', marginLeft: "10px" }}
           >
-            {t('nav.tickets')}
-          </button>
+            {t('nav.dubai2027')}
+          </Link>
           )}
         </div>
 
@@ -286,13 +292,15 @@ function App() {
             <span>{t('hero.date')}</span>
           </p>
           <div className="site-hero__ctas">
-            <button
-              className="btn-hero-primary"
-              onClick={() => setShowTicketModal(true)}
-            >
-              {t('hero.buyTicket')}
-            </button>
-            {/* The 2026 programme lives on each city's page. Choose a city first. */}
+            {/* Sin CTA de compra en la portada: no hay venta abierta (Dubái
+                2026 celebrado, Madrid aplazado) y "Reserva tu entrada" abría
+                el modal con el evento de 2026 cerrado. El CTA principal pasa
+                al anuncio de Dubái 2027; el modal de entradas sigue en
+                /tickets y en ?openTickets=1. */}
+            <Link to="/dubai" className="btn-hero-primary">
+              {t('announcement.ctaDubai')}
+            </Link>
+            {/* The programme lives on each city's page. Choose a city first. */}
             <Link to="/#ediciones" className="btn-hero-secondary">
               {t('hero.viewAgenda')}
             </Link>
