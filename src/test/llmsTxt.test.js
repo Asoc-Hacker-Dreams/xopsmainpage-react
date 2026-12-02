@@ -32,8 +32,9 @@ describe.each([
     expect(text).not.toMatch(/18 speakers confirmed/);
   });
 
-  it('states the Executive Summit cap of 90 and the verified Madrid 2025 audience', () => {
-    expect(text).toMatch(/maximum of 90/);
+  it('publishes no Dubai capacity/attendance figure (Antonio, 2-dic) and keeps the verified Madrid 2025 audience', () => {
+    expect(text).not.toMatch(/maximum of 90|up to 90|capacity up to/i);
+    expect(text).toMatch(/open-door workshop/i);
     expect(text).toMatch(/300\+/);
   });
 

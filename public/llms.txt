@@ -10,7 +10,7 @@ X-Ops Conference is an international technology conference held in Madrid, Spain
 - **Next edition**: X-Ops Dubai 2027 · late November 2027 · Dubai (exact date TBC)
 - **Programme**: 10 accepted talks in one day (Dubai 2026, final agenda)
 - **Format**: one-day programme (30 November 2026), executive and technical talks in one room
-- **Attendees**: Dubai 2026 has a maximum of 90 attendees (one room); total Dubai attendance TBC (Madrid 2025: 300+ attendees)
+- **Attendees**: Dubai 2026 was an open-door workshop format in one room; no attendance figure is published (Madrid 2025: 300+ attendees)
 - **Rating**: 4.7/5 (2025 edition)
 - **Tracks**: DevSecOps, Platform Engineering, AIOps/MLOps, SRE, Ciberseguridad
 - **Languages**: Spanish and English

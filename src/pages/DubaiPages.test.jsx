@@ -9,6 +9,7 @@ import { dubaiSponsors2026 } from '../data/dubaiSponsors2026';
 import { dubaiMediaPartners2026 } from '../data/dubaiMediaPartners2026';
 import { dubaiProgramme2026 } from '../data/dubaiProgramme2026';
 import en from '../i18n/locales/en.json';
+import es from '../i18n/locales/es.json';
 
 // i18n real (en) sin montar el provider entero: mismo patrón que
 // DubaiMediaPartners.test.jsx. Si una clave no existe, `t` devuelve la clave
@@ -86,6 +87,11 @@ describe('X-Ops Dubai 2027 (/dubai)', () => {
     const talks = String(dubaiProgramme2026.items.filter((slot) => slot.sessionId).length);
     expect(container.textContent).toContain(talks);
     expect(container.textContent).toContain(en.dubai2027.numbers.formatValue);
+    expect(container.textContent).toContain(en.dubai2027.numbers.items.format);
+    // El literal de aforo ya no existe en ningún idioma (clave huérfana).
+    expect(en.dubai2027.numbers.items.capacity).toBeUndefined();
+    expect(es.dubai2027.numbers.items.capacity).toBeUndefined();
+    expect(Object.keys(es.dubai2027.numbers.items)).toEqual(Object.keys(en.dubai2027.numbers.items));
     expect(container.textContent).not.toMatch(/maximum capacity|up to 90/i);
     expect(container.textContent).toContain(String(dubaiSponsors2026.length));
     expect(container.textContent).toContain(String(dubaiMediaPartners2026.length));
