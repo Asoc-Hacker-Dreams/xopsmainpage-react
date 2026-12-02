@@ -5,7 +5,6 @@
     "sponsor": "SPONSOR",
     "organizers": "ORGANIZERS",
     "previousEvents": "PAST EVENTS",
-    "tickets": "TICKETS",
     "summit": "SUMMIT",
     "conference": "CONFERENCE",
     "editions": "EDITIONS",
@@ -21,7 +20,6 @@
     "title": "JOIN THE X-OPS REVOLUTION!",
     "description": "The world of IT is changing. Join us at X-Ops Conference, where you will discover how the right technology and people are driving change.",
     "date": "Madrid: postponed · Dubai: late Nov 2027",
-    "buyTicket": "Reserve your spot",
     "viewAgenda": "View agenda",
     "cfp": "CFP",
     "installApp": "📱 Install App"
@@ -137,8 +135,6 @@
       "statement": "One city. Two experiences. One shared technology ecosystem.",
       "facts": "Event details",
       "navLabel": "X-Ops {{city}} navigation",
-      "navSummit": "Programme",
-      "navConference": "Technical Conference",
       "navAgenda": "Agenda",
       "navSpeakers": "Speakers",
       "dubaiStatement": "One city. One day. One technology ecosystem.",
@@ -148,13 +144,6 @@
       "kicker": "The {{city}} program",
       "title": "Two formats designed for different audiences",
       "subtitle": "The Summit and Conference share the city and the vision, but keep their purpose, audience and pace.",
-      "dubaiTitle": "One day, one community",
-      "dubaiSubtitle": "X-Ops Dubai 2026 is a single day: technical programme, leadership sessions and networking on the same day. The General Admission covers the technical programme and networking; leadership sessions and the speakers dinner are for other ticket types.",
-      "dubaiTrack": {
-        "h3": "Technical programme, leadership sessions and networking",
-        "text": "One day of talks on AI in production, platforms and security, leadership sessions, and time for the community to network.",
-        "cta": "See the agenda"
-      },
       "summit": {
         "h3": "Leadership, strategy and transformation",
         "text": "An executive day for CTOs, CISOs and decision makers looking for strategic conversation and high-level networking.",
@@ -165,35 +154,6 @@
         "text": "Talks and meetups on DevOps, DevSecOps, AIOps, MLOps and Platform Engineering for those who build technology.",
         "cta": "Explore Conference"
       }
-    },
-    "summit": {
-      "kicker": "Event for technology leaders",
-      "subtitle": "A program designed for technology leaders who want to connect business decisions, transformation and the future.",
-      "benefits": {
-        "strategic": {
-          "title": "Strategic focus",
-          "text": "Content for C-levels and directors, focused on business impact and applicable decisions."
-        },
-        "networking": {
-          "title": "Executive networking",
-          "text": "High-level conversations in a capacity-limited format that favors meaningful connections."
-        },
-        "roi": {
-          "title": "Demonstrable ROI",
-          "text": "DevOps, SecOps and Platform Engineering adoption cases with metrics and actionable lessons."
-        },
-        "certification": {
-          "title": "Certification",
-          "text": "Certificate of attendance issued by X-Ops Conference."
-        },
-        "exclusivity": {
-          "title": "Exclusivity",
-          "text": "A curated experience for technology leaders and transformation owners."
-        }
-      },
-      "agendaTbd": "To be announced",
-      "agendaTitle": "Programme",
-      "agendaSubtitle": "Ten accepted talks, expert discussions and curated B2B connections. This is the final programme of Monday 30 November 2026; sessions that did not take place are not listed."
     },
     "conference": {
       "kicker": "Technical Conference",
@@ -224,46 +184,6 @@
       "kicker": "Keep exploring X-Ops",
       "title": "{{city}} is part of an international ecosystem.",
       "back": "Back to xopsconference.com"
-    },
-    "practical": {
-      "kicker": "BEFORE YOU GO",
-      "title": "Practical information",
-      "map": "Open in Google Maps",
-      "whatsapp": "WhatsApp on the day",
-      "items": {
-        "when": {
-          "label": "Date",
-          "text": "Monday, 30 November 2026 · 09:00–17:45 (GST)"
-        },
-        "registration": {
-          "label": "Registration",
-          "text": "08:30–09:15 at the entrance of the Multi Functional Hall"
-        },
-        "venue": {
-          "label": "Venue",
-          "text": "in5 Tech, Multi Functional Hall · King Salman Bin Abdulaziz Al Saud Street, Al Sufouh 2, Dubai Internet City, Dubai"
-        },
-        "parking": {
-          "label": "Parking",
-          "text": "Free parking areas around the building, or RTA paid spaces (mParking)"
-        },
-        "wifi": {
-          "label": "WiFi",
-          "text": "Available on site"
-        },
-        "language": {
-          "label": "Language",
-          "text": "All sessions are in English"
-        },
-        "ticket": {
-          "label": "Your ticket",
-          "text": "Show the QR code from your confirmation email on your phone"
-        },
-        "contact": {
-          "label": "Contact",
-          "text": "info@xopsconference.com · on the day: +971 58 593 2495"
-        }
-      }
     }
   },
   "archive": {
@@ -660,12 +580,6 @@
     "sectionPrefix": "Upcoming editions",
     "title": "The X-Ops ecosystem",
     "subtitle": "A growing movement: the same DNA in every city, adapted to each local context.",
-    "countdown": {
-      "days": "Days",
-      "hours": "Hours",
-      "min": "Min",
-      "sec": "Sec"
-    },
     "madrid": {
       "flag": "🇪🇸",
       "dates": "POSTPONED",
@@ -991,46 +905,6 @@
     "status": "Madrid 2026 · postponed",
     "salesSuspended": "Madrid ticket sales have been suspended due to the postponement."
   },
-  "registration": {
-    "title": "Request your ticket — X-Ops Dubai 2026",
-    "seoDesc": "Ticket request for X-Ops Conference Dubai 2026, Monday 30 November in Dubai.",
-    "intro": "This event is closed and by invitation. Fill in the request and we will send you your registration and payment link.",
-    "introNote": "We review every request by hand. If we accept it, you will get an email with your personal payment link.",
-    "section": {
-      "who": "Your details",
-      "consent": "Consent"
-    },
-    "fields": {
-      "fullName": "Full name",
-      "email": "Email address",
-      "phone": "Phone (with country code)",
-      "company": "Company or organization",
-      "role": "Role",
-      "country": "Country of residence",
-      "linkedin": "LinkedIn or website (optional)",
-      "motivation": "Why do you want to come? (optional)",
-      "motivationHint": "It helps us shape the room. A couple of lines is plenty.",
-      "marketing": "Yes, I want to receive emails about future X-Ops events.",
-      "marketingHint": "Optional. Only if you tick this do we keep your email to tell you about other events. You can unsubscribe at any time.",
-      "privacy": "I have read and accept the privacy policy",
-      "privacyHint": "Required so we can process your request. We store it with your request.",
-      "privacyLink": "Read the privacy policy"
-    },
-    "errors": {
-      "fullName": "Please enter your full name",
-      "email": "Please enter a valid email",
-      "company": "Please enter your company or organization",
-      "country": "Please enter your country",
-      "privacy": "You need to accept the privacy policy",
-      "submit": "We could not send your request. Please try again in a few minutes."
-    },
-    "submit": "Send request",
-    "submitting": "Sending…",
-    "success": {
-      "title": "Request received",
-      "body": "Thank you. We review your request and write to you with the next steps."
-    }
-  },
   "dubai2027": {
     "kicker": "X-Ops 2027",
     "title": "Dubai",
@@ -1114,7 +988,9 @@
     "navMedia": "Media partners",
     "finalKicker": "The story continues",
     "finalTitle": "X-Ops Dubai 2027 is announced for late November 2027.",
-    "finalCta": "See the Dubai 2027 announcement"
+    "finalCta": "See the Dubai 2027 announcement",
+    "agendaTitle": "Programme",
+    "agendaSubtitle": "Ten accepted talks, expert discussions and curated B2B connections. This is the final programme of Monday 30 November 2026; sessions that did not take place are not listed."
   },
   "dubaiSponsors": {
     "kicker": "Partners",

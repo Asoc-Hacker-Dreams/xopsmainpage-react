@@ -19,7 +19,7 @@ import {
   discountResponseFailure,
 } from '../adapters/triskelgate/discountErrors';
 import CountdownTimer from './CountdownTimer';
-import { cityEvents, getCityFromHostname } from '../data/cityEvents';
+import { cityEvents, getCityFromHostname, isUpcomingEdition } from '../data/cityEvents';
 import { editionFromEvent, legalVersionForEdition } from '../legal/identity';
 import { useConsent, CONSENT_POLICY_VERSION } from '../contexts/ConsentContext';
 import { buildAttributionForCheckout, captureAttribution } from '../analytics/attribution';
@@ -216,18 +216,19 @@ const sortTicketTypesForEdition = (types, edition) =>
   edition === 'dubai' ? [...types].sort((a, b) => dubaiTierRank(a) - dubaiTierRank(b)) : types;
 
 /** Resolves the countdown target date the same way App.jsx resolves the active city
- *  (getCityFromHostname(window.location.hostname)). Falls back to the closer of the
- *  two known event dates when the hostname doesn't map to a single city (e.g. root domain). */
+ *  (getCityFromHostname(window.location.hostname)). Falls back to the closest upcoming
+ *  edition when the hostname doesn't map to one (e.g. root domain). Returns null when
+ *  no edition is upcoming (Madrid postponed, Dubai 2026 held), so no countdown is shown. */
 const getCountdownTargetDate = () => {
   const hostnameCity = getCityFromHostname(window.location.hostname);
-  if (hostnameCity && cityEvents[hostnameCity]?.startDate && cityEvents[hostnameCity]?.status !== 'postponed') {
+  if (hostnameCity && isUpcomingEdition(cityEvents[hostnameCity])) {
     return new Date(cityEvents[hostnameCity].startDate);
   }
   const upcoming = Object.values(cityEvents)
-    .filter((c) => c.status !== 'postponed')
+    .filter((c) => isUpcomingEdition(c))
     .map((c) => new Date(c.startDate))
     .sort((a, b) => a - b);
-  return upcoming[0];
+  return upcoming[0] || null;
 };
 
 const formatDate = (iso, locale = 'es') => {

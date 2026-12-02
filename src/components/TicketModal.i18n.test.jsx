@@ -183,14 +183,9 @@ describe('una sola jornada en Dubái (condiciones y copy de ciudad)', () => {
     expect(dubai).toMatch(/conservan los derechos|ya emitidas/);
   });
 
-  it('el copy propio de Dubái existe en ES y EN y Madrid conserva el suyo', () => {
+  it('el copy de Madrid se conserva', () => {
     for (const lang of [es, en]) {
       const p = lang.cityEvent.program;
-      expect(p.dubaiTitle, 'dubaiTitle').toBeTruthy();
-      expect(p.dubaiSubtitle, 'dubaiSubtitle').toBeTruthy();
-      expect(p.dubaiTrack.h3, 'dubaiTrack.h3').toBeTruthy();
-      expect(p.dubaiTrack.text, 'dubaiTrack.text').toBeTruthy();
-      expect(p.dubaiTrack.cta, 'dubaiTrack.cta').toBeTruthy();
       // El copy de Madrid no se toca.
       expect(p.title).toMatch(/Dos formatos|Two formats/);
       expect(p.summit.h3).toBeTruthy();

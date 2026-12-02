@@ -57,7 +57,7 @@ const SEO = ({
       {/* Structured data for AI/search */}
       {structuredData && (
         <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
+          {JSON.stringify(structuredData).replace(/</g, '\\u003c')}
         </script>
       )}
     </Helmet>

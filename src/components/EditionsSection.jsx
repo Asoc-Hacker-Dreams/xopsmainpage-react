@@ -1,62 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import AnimationWrapper from './AnimationWrapper';
-
-const useCountdown = (targetDate) => {
-  const calc = () => {
-    const diff = new Date(targetDate).getTime() - Date.now();
-    if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
-    return {
-      days:    Math.floor(diff / 86400000),
-      hours:   Math.floor((diff % 86400000) / 3600000),
-      minutes: Math.floor((diff % 3600000) / 60000),
-      seconds: Math.floor((diff % 60000) / 1000),
-    };
-  };
-  const [time, setTime] = useState(calc);
-  useEffect(() => {
-    const id = setInterval(() => setTime(calc()), 1000);
-    return () => clearInterval(id);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [targetDate]);
-  return time;
-};
-
-const CountdownDisplay = ({ targetDate }) => {
-  const { t } = useTranslation();
-  const { days, hours, minutes, seconds } = useCountdown(targetDate);
-  const units = [
-    { value: days,    label: t('editions.countdown.days') },
-    { value: hours,   label: t('editions.countdown.hours') },
-    { value: minutes, label: t('editions.countdown.min') },
-    { value: seconds, label: t('editions.countdown.sec') },
-  ];
-  return (
-    <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-start', marginBottom: '24px' }}>
-      {units.map(({ value, label }, i) => (
-        <React.Fragment key={label}>
-          <div style={{ textAlign: 'center', minWidth: '44px' }}>
-            <div style={{
-              fontSize: '1.5rem',
-              fontWeight: 800,
-              color: '#FFD600',
-              lineHeight: 1,
-              fontVariantNumeric: 'tabular-nums',
-            }}>
-              {String(value).padStart(2, '0')}
-            </div>
-            <div style={{ fontSize: '0.6rem', color: '#636e7b', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', marginTop: '4px' }}>
-              {label}
-            </div>
-          </div>
-          {i < units.length - 1 && (
-            <div style={{ color: '#2a2a4a', fontSize: '1.2rem', fontWeight: 700, alignSelf: 'flex-start', paddingTop: '2px' }}>·</div>
-          )}
-        </React.Fragment>
-      ))}
-    </div>
-  );
-};
 
 const Badge = ({ text }) => (
   <span style={{
@@ -88,7 +32,7 @@ const VenueRow = ({ label, name, dates, venue }) => (
 
 // singleVenue: la edición es UNA sola jornada con una sola sede (Dubái desde el
 // 25-nov-2026). En ese caso se pinta un único bloque de sede en vez de dos.
-const CityCard = ({ flagEmoji, dates, year, title, city, summit, conference, narrative, badges, ctaLabel, ctaTo, agendaLabel, agendaTo, targetDate, singleVenue = false }) => (
+const CityCard = ({ flagEmoji, dates, year, title, city, summit, conference, narrative, badges, ctaLabel, ctaTo, agendaLabel, agendaTo, singleVenue = false }) => (
   <div style={{
       background: '#16213e',
       borderRadius: '14px',
@@ -135,9 +79,6 @@ const CityCard = ({ flagEmoji, dates, year, title, city, summit, conference, nar
       <p style={{ color: '#8892a0', fontSize: '0.875rem', lineHeight: 1.7, marginBottom: '24px', flex: 1 }}>
         {narrative}
       </p>
-
-      {/* Countdown */}
-      {targetDate && <CountdownDisplay targetDate={targetDate} />}
 
       {/* Badges */}
       <div style={{ marginBottom: '24px' }}>
