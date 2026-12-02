@@ -85,7 +85,8 @@ describe('X-Ops Dubai 2027 (/dubai)', () => {
     // Charlas, ponentes, aforo, sponsors y media partners salen de los datos.
     const talks = String(dubaiProgramme2026.items.filter((slot) => slot.sessionId).length);
     expect(container.textContent).toContain(talks);
-    expect(container.textContent).toContain(String(dubaiProgramme2026.capacity));
+    expect(container.textContent).toContain(en.dubai2027.numbers.formatValue);
+    expect(container.textContent).not.toMatch(/maximum capacity|up to 90/i);
     expect(container.textContent).toContain(String(dubaiSponsors2026.length));
     expect(container.textContent).toContain(String(dubaiMediaPartners2026.length));
     // Ninguna cifra de asistencia o impacto (esas las confirma Antonio).

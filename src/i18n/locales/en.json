@@ -958,13 +958,14 @@
     "numbers": {
       "kicker": "Look back",
       "title": "Dubai 2026 in numbers",
+      "formatValue": "Workshop",
       "text": "The first X-Ops edition in Dubai, on 30 November 2026. These figures come straight from the published programme, speakers and partners.",
       "items": {
         "talks": "accepted talks",
         "speakers": "speakers",
         "days": "day in one room",
         "programme": "programme (GST)",
-        "capacity": "maximum capacity",
+        "format": "open-door format",
         "sponsors": "sponsors",
         "mediaPartners": "media partners"
       }

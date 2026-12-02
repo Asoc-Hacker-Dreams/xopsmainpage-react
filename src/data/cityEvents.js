@@ -43,7 +43,7 @@ export const cityEvents = {
       // cafeterias del propio edificio.
       // DKP esta descartado: VenueWise lo rechazo para el 30-nov (25-nov).
       venue: 'in5 Tech, Dubai Internet City',
-      attendees: 'Up to 90 attendees',
+      attendees: 'Open-door workshop format',
       agendaDate: '30 Nov',
     },
     conference: {

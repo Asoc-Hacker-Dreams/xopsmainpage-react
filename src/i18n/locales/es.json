@@ -952,13 +952,14 @@
     "numbers": {
       "kicker": "Mirando atrás",
       "title": "Dubái 2026 en cifras",
+      "formatValue": "Taller",
       "text": "La primera edición de X-Ops en Dubái, el 30 de noviembre de 2026. Estas cifras salen del programa, los ponentes y los partners publicados.",
       "items": {
         "talks": "charlas aceptadas",
         "speakers": "ponentes",
         "days": "jornada en una sola sala",
         "programme": "programa (GST)",
-        "capacity": "aforo máximo",
+        "format": "formato a puertas abiertas",
         "sponsors": "patrocinadores",
         "mediaPartners": "media partners"
       }
