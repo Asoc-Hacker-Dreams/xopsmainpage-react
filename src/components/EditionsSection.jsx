@@ -265,11 +265,13 @@ const EditionsSection = () => {
                 t('editions.dubai.badges.edition'),
                 t('editions.dubai.badges.region'),
               ]}
-              ctaLabel={t('editions.dubai.cta.verDubai') || 'Ver Dubai'}
-              ctaTo="https://dubai.xopsconference.com"
-              agendaLabel={t("cityEvent.conference.viewAgenda")}
-              agendaTo="https://dubai.xopsconference.com/#agenda"
-              targetDate="2026-11-30T09:00:00"
+              ctaLabel={t('editions.dubai.cta.verDubai') || 'See Dubai 2027'}
+              ctaTo="https://xopsconference.com/dubai"
+              agendaLabel={t('editions.dubai.cta.recap')}
+              agendaTo="https://xopsconference.com/dubai/2026"
+              /* Sin countdown: la fecha exacta de 2027 la fija Antonio y hasta
+                 entonces no se inventa un targetDate (mostraria un contador
+                 hacia una fecha falsa). Se reintroduce con dubai2027.exactDate. */
             />
           </div>
         </div>

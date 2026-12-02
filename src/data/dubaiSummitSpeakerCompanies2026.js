@@ -77,14 +77,4 @@ export const dubaiSummitSpeakerCompanies2026 = [
     ],
     "verified": true
   },
-  {
-    "id": "metlife",
-    "name": "MetLife",
-    "url": "https://www.metlife.com/",
-    "logo": "https://www.metlife.com/content/dam/metlifecom/us/homepage/metlife-global/metlife-logos/MetLife_primary_RGB_darkblue.png",
-    "speakers": [
-      "b29d5315-2fec-4dd6-8a91-30efcd6d0a68"
-    ],
-    "verified": true
-  },
 ]

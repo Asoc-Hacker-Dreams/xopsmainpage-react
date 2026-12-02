@@ -254,3 +254,26 @@ describe('Integration Tests - Performance', () => {
     expect(screen.queryByTestId('home-2024-page')).not.toBeInTheDocument()
   })
 })
+
+// R2 (2-dic-2026): nginx sirve el HTML prerenderizado de /dubai/2026 con barra
+// final. Sin normalizar el pathname, App dejaba de reconocer la página de ciudad
+// y se pintaba el hero genérico de la home con el navbar equivocado.
+describe('Integration Tests - Dubái 2026 archive', () => {
+  it('renders the city layout on the trailing-slash URL', async () => {
+    window.history.pushState({}, '', '/dubai/2026/')
+    try {
+      render(<AppWrapper />)
+
+      await waitFor(() => {
+        expect(document.querySelector('.city-hero')).toBeInTheDocument()
+      }, { timeout: 15000 })
+      // Sin hero genérico de la home por encima del archivo.
+      expect(document.querySelector('.site-hero')).not.toBeInTheDocument()
+      // Y el navbar de contexto Dubái (2027 / 2026 / newsletter / patrocinio).
+      expect(screen.getAllByRole('navigation').length).toBeGreaterThan(0)
+      expect(screen.getAllByText('Dubái 2026').length).toBeGreaterThan(0)
+    } finally {
+      window.history.pushState({}, '', '/')
+    }
+  }, 30000)
+})

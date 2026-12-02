@@ -5,6 +5,8 @@ export const ROUTES = [
   // City pages are canonical on their dedicated hostnames, but also need static /city fallback.
   '/madrid',
   '/dubai',
+  // Archivo de la edición de Dubai 2026 (agenda final, ponentes, sponsors).
+  '/dubai/2026',
   '/summit',
   '/Summit',
   '/startup-pack',

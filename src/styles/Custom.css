@@ -204,6 +204,10 @@ border: 1px solid #ffffff;
 
 .btn-hero-primary {
   padding: 0.85rem 2.25rem;
+  /* Ahora es un <Link> (CTA a /dubai, no compra): igual que el secondary,
+     sin subrayado y como caja en linea. */
+  display: inline-block;
+  text-decoration: none;
   background: #F5A623;
   color: #0A0F2E;
   font-family: 'Raleway', 'Poppins', sans-serif;

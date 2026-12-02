@@ -11,12 +11,16 @@
     "editions": "EDICIONES",
     "becomeSponsor": "CONVIÉRTETE EN PATROCINADOR",
     "volunteer": "Hazte voluntario",
-    "program": "Programa"
+    "program": "Programa",
+    "dubai2027": "Dubái 2027",
+    "dubai2026": "Dubái 2026",
+    "newsletter": "Newsletter",
+    "sponsorship": "Patrocinio"
   },
   "hero": {
     "title": "¡ÚNETE A LA REVOLUCIÓN X-OPS!",
     "description": "El mundo de las IT está cambiando. Únete a nosotros en la X-Ops Conference, donde descubrirás cómo la tecnología y las personas adecuadas están impulsando el cambio.",
-    "date": "Madrid: aplazado · Dubái: 30 nov 2026",
+    "date": "Madrid: aplazado · Dubái: finales nov 2027",
     "buyTicket": "Reserva tu entrada",
     "viewAgenda": "Ver agenda",
     "cfp": "CFP",
@@ -53,7 +57,7 @@
       "days": "día del evento",
       "summitLabel": "30 de noviembre · lunes · una jornada, una sala",
       "summitTitle": "Programa",
-      "summitDescription": "once charlas aceptadas en una sola jornada y una sola sala, con sesiones ejecutivas y técnicas, y conexiones B2B voluntarias al final de la tarde.",
+      "summitDescription": "diez charlas aceptadas en una sola jornada y una sola sala, con sesiones ejecutivas y técnicas, y conexiones B2B voluntarias al final de la tarde.",
       "viewSummit": "Ver el programa",
       "conferenceLabel": "30 de noviembre · mismo día",
       "conferenceTitle": "Charlas técnicas",
@@ -83,7 +87,7 @@
     "dubaiSpeakers": {
       "kicker": "CONOCE A LOS PONENTES",
       "title": "Ponentes de Dubái 2026",
-      "intro": "Las sesiones aceptadas para Dubái ya incluyen títulos originales, horarios, fotografías y perfiles profesionales. Panelistas y facilitadores de mesas son roles aparte y opcionales, y se anunciarán tras su aceptación.",
+      "intro": "Las sesiones de Dubái, con sus títulos originales, horarios, fotografías y perfiles profesionales.",
       "summit": "Ponentes",
       "conference": "Ponentes de la Conference",
       "speakerCount": "{{count}} ponentes",
@@ -91,14 +95,14 @@
       "viewBio": "Biografía del ponente"
     },
     "dubaiProgramme": {
-      "summitDisclaimer": "Las charlas aceptadas aparecen con sus ponentes y duraciones originales. Los horarios pueden cambiar. Horarios GST (UTC+4).",
+      "summitDisclaimer": "Las charlas aparecen con sus ponentes y duraciones originales, tal como estaban programadas ese día. Horarios GST (UTC+4).",
       "facilitatorPending": "Facilitador(es) de mesa por confirmar",
       "panelPending": "Panelistas y moderación por confirmar",
       "hostPending": "Anfitrión de la sesión por confirmar",
       "profileLink": "Perfil del ponente",
       "viewProfileOf": "Ver perfil profesional de {{name}}",
       "viewAbstract": "Leer descripción completa",
-      "sessionInSpanish": "Charla presentada en español. Cualquier cambio de idioma se anunciará.",
+      "sessionInSpanish": "Charla presentada en español.",
       "duration": "{{count}} min",
       "talkCount_one": "{{count}} charla aceptada",
       "talkCount_other": "{{count}} charlas aceptadas",
@@ -108,7 +112,7 @@
       "listLabel": "Programa de sesiones de Dubái",
       "speakerPending": "Ponente(s) por confirmar",
       "conferenceTitle": "Agenda de Dubái · 30 de noviembre",
-      "conferenceIntro": "Consulta las once charlas aceptadas de la jornada única, con fotografías de los ponentes, títulos originales y descripciones.",
+      "conferenceIntro": "Consulta las diez charlas aceptadas de la jornada única, con fotografías de los ponentes, títulos originales y descripciones.",
       "types": {
         "talk": "Charla aceptada",
         "keynote": "Keynote estratégica",
@@ -189,7 +193,7 @@
       },
       "agendaTbd": "Por anunciar",
       "agendaTitle": "Programa",
-      "agendaSubtitle": "once charlas aceptadas, conversaciones expertas y conexiones B2B dirigidas. Los participantes de paneles y mesas se anunciarán al confirmarse."
+      "agendaSubtitle": "diez charlas aceptadas, conversaciones expertas y conexiones B2B dirigidas. Este es el programa final del lunes 30 de noviembre de 2026; las sesiones que no se celebraron no figuran en la lista."
     },
     "conference": {
       "kicker": "Conference técnica",
@@ -211,7 +215,7 @@
     "mediaPartners": {
       "kicker": "Medios oficiales",
       "title": "Media Partners",
-      "intro": "X-Ops Dubái 2026 colabora con medios de referencia mediante acuerdos recíprocos no pagados: nos ayudan a difundir el evento y sus logotipos enlazan a sus sitios oficiales.",
+      "intro": "X-Ops Dubái 2026 colaboró con medios de referencia mediante acuerdos recíprocos no pagados: nos ayudaron a difundir el evento y sus logotipos enlazan a sus sitios oficiales.",
       "visitWebsite": "Visitar el sitio de {{partner}}",
       "coverage": "Cobertura",
       "disclaimer": "Acuerdos de medios recíprocos y no pagados. Los logotipos enlazan al sitio oficial de cada medio."
@@ -507,7 +511,7 @@
       "summit": "La experiencia X-Ops completa: Summit ejecutivo, los 2 días completos de Conference y la speakers dinner. Incluye sesiones de liderazgo, networking C-level, todas las sesiones técnicas y material. No incluye workshops premium."
     },
     "tierDescriptionsDubai": {
-      "general": "Acceso a una sola jornada, el lunes 30 de noviembre de 2026. La sede se confirma en breve. Todas las sesiones técnicas, networking y material incluidos. No incluye speakers dinner ni workshops premium."
+      "general": "Acceso a una sola jornada, el lunes 30 de noviembre de 2026. Sede: in5 Tech, Multi Functional Hall, Dubai Internet City. Todas las sesiones técnicas, networking y material incluidos. No incluye speakers dinner ni workshops premium."
     },
     "entitlements": {
       "confDay1": "Conference día 1 · acceso completo",
@@ -648,8 +652,8 @@
   },
   "editions": {
     "sectionPrefix": "Próximas ediciones",
-    "title": "X-Ops Ecosystem 2026",
-    "subtitle": "Un movimiento que crece. En 2026 llevamos el ecosistema X-Ops a dos continentes, con el mismo ADN y adaptado al contexto local.",
+    "title": "El ecosistema X-Ops",
+    "subtitle": "Un movimiento que crece: el mismo ADN en cada ciudad, adaptado a su contexto local.",
     "countdown": {
       "days": "Días",
       "hours": "Horas",
@@ -687,41 +691,42 @@
     },
     "dubai": {
       "flag": "🇦🇪",
-      "dates": "30 NOV",
-      "year": "2026",
-      "title": "X-Ops Dubai 2026",
+      "dates": "FIN. NOV",
+      "year": "2027",
+      "title": "X-Ops Dubai 2027",
       "city": "Dubai, EAU",
       "summit": {
         "label": "X-Ops Summit",
-        "dates": "30 de noviembre",
-        "venue": "Sede por confirmar, Dubái",
+        "dates": "Finales de noviembre de 2027",
+        "venue": "Sede por anunciar, Dubái",
         "dubaiLabel": "X-Ops Dubai"
       },
       "conference": {
         "label": "X-Ops Conference",
-        "dates": "30 de noviembre",
-        "venue": "Sede por confirmar, Dubái",
+        "dates": "Finales de noviembre de 2027",
+        "venue": "Sede por anunciar, Dubái",
         "dubaiLabel": "X-Ops Dubai"
       },
-      "narrative": "La primera edición en Oriente Medio. Dubai es el hub tecnológico y financiero del MENA. Llevamos el ADN de X-Ops a un nuevo continente: el contenido de Summit y Conference condensado en una jornada, en una sala, para un ecosistema donde la transformación digital avanza a velocidad de fórmula 1.",
+      "narrative": "X-Ops regresa a Dubái con una segunda edición, a finales de noviembre de 2027 (fecha exacta por anunciar). El mismo ADN que Madrid y la primera jornada de Dubái: DevSecOps, plataformas, AIOps y un ecosistema que avanza a velocidad de fórmula 1.",
       "badges": {
-        "format": "Una jornada, un programa",
-        "edition": "Primera edición",
+        "format": "Programa por anunciar",
+        "edition": "Segunda edición de Dubái",
         "region": "Oriente Medio"
       },
       "cta": {
         "summit": "Ver Summit Dubai",
         "conference": "Ver agenda de Dubái",
-        "verDubai": "Ver Dubai",
+        "verDubai": "Ver Dubai 2027",
         "dubaiSummit": "Ver Dubai",
-        "dubaiConference": "Ver Dubai"
+        "dubaiConference": "Ver Dubai",
+        "recap": "Ver el archivo de 2026"
       }
     }
   },
   "ubication": {
     "sectionPrefix": "Dónde nos encontramos",
-    "title": "Sedes 2026",
-    "subtitle": "Madrid ha sido aplazado y está pendiente de nuevas fechas y sedes. Dubái continúa adelante.",
+    "title": "Sedes",
+    "subtitle": "Madrid ha sido aplazado y está pendiente de nuevas fechas y sedes. Dubái regresa a finales de noviembre de 2027.",
     "madrid": {
       "city": "Madrid, España",
       "summit": {
@@ -737,10 +742,10 @@
     },
     "dubai": {
       "city": "Dubai, EAU",
-      "label": "X-Ops Dubái · 30 de noviembre de 2026",
-      "name": "Sede por confirmar",
+      "label": "X-Ops Dubái 2027 · finales de noviembre de 2027",
+      "name": "Sede por anunciar, Dubái",
       "address": "Dubai, Emiratos Árabes Unidos",
-      "tbdNote": "Sede por confirmar. Aforo de hasta 90 personas."
+      "tbdNote": "Fecha exacta y sede por anunciar."
     }
   },
   "xops": {
@@ -764,7 +769,7 @@
     },
     "card2": {
       "title": "¿Dónde y Cuándo?",
-      "text": "X-Ops Madrid 2026 está aplazado, con nuevas fechas pendientes de anuncio. X-Ops Dubai 2026 es una jornada única el 30 de noviembre de 2026 (sede por confirmar): sesiones técnicas y de liderazgo, y networking, todo el mismo día. La agenda cubre automatización, integración continua, entrega continua, monitoreo y arquitecturas seguras."
+      "text": "X-Ops Madrid 2026 está aplazado, con nuevas fechas pendientes de anuncio. X-Ops Dubai 2027 se celebra a finales de noviembre de 2027 en Dubái (fecha exacta y sede por anunciar). La agenda cubre automatización, integración continua, entrega continua, monitoreo y arquitecturas seguras."
     },
     "card3": {
       "title": "El Futuro del Trabajo",
@@ -971,10 +976,10 @@
     "scope": "El aplazamiento afecta a X-Ops Summit, X-Ops Conference y BSides Madrid.",
     "newDate": "Por el momento no hay una nueva fecha confirmada. Informaremos de cualquier novedad a través de nuestros canales oficiales.",
     "buyers": "Las personas que hayan adquirido entradas recibirán una comunicación individual con información sobre la gestión de sus entradas, las opciones disponibles y el reembolso que corresponda.",
-    "dubaiHeading": "Dubái sigue adelante",
-    "dubai": "X-Ops Dubai 2026 continúa con su programación prevista. El aplazamiento de Madrid no afecta al evento de Dubái.",
+    "dubaiHeading": "X-Ops Dubai 2026 ya se celebró",
+    "dubai": "La primera edición de Dubái se celebró el 30 de noviembre de 2026 en in5 Tech. X-Ops Dubai 2027 se anuncia para finales de noviembre de 2027; la fecha exacta se confirmará próximamente.",
     "ctaMadrid": "Leer el comunicado de Madrid",
-    "ctaDubai": "Ver X-Ops Dubái 2026",
+    "ctaDubai": "Ver X-Ops Dubai 2027",
     "contact": "Consultas sobre entradas:",
     "venue": "Las fechas y sedes de Madrid quedan pendientes de reprogramación. No acudas a las ubicaciones anteriormente anunciadas.",
     "status": "Madrid 2026 · edición aplazada",
@@ -1019,5 +1024,98 @@
       "title": "Solicitud recibida",
       "body": "Gracias. Revisamos tu solicitud y te escribimos con los siguientes pasos."
     }
+  },
+  "dubai2027": {
+    "kicker": "X-Ops 2027",
+    "title": "Dubái",
+    "statement": "X-Ops regresa a Dubái con una segunda edición.",
+    "heroCta": "Recibe las novedades de 2027",
+    "noTickets": "Fecha exacta por anunciar · entradas a la venta más adelante",
+    "navLabel": "Navegación de X-Ops Dubai 2027",
+    "nav": {
+      "newsletter": "Newsletter",
+      "sponsorship": "Patrocinio",
+      "numbers": "Dubái 2026 en cifras",
+      "recap": "Dubái 2026"
+    },
+    "intro": {
+      "kicker": "Llega a finales de noviembre de 2027",
+      "title": "Finales de noviembre de 2027 · Dubái",
+      "text": "X-Ops vuelve a Dubái tras la primera edición del 30 de noviembre de 2026. La fecha exacta, la sede, el programa y la venta de entradas se anunciarán por nuestros canales oficiales.",
+      "cardLabel": "X-Ops Dubai 2027",
+      "cardText": "Esta página reúne todo lo de 2027: fechas, newsletter, patrocinio y la convocatoria de ponentes en cuanto se abra.",
+      "whenLabel": "Fecha",
+      "whereLabel": "Ciudad"
+    },
+    "newsletter": {
+      "kicker": "Mantente al día",
+      "title": "Entérate el primero",
+      "text": "Deja tu correo y te avisaremos en cuanto se anuncien la fecha exacta, el programa y la venta de entradas. Solo novedades de X-Ops, sin spam.",
+      "label": "Correo electrónico",
+      "placeholder": "tu@empresa.com",
+      "cta": "Suscribirme",
+      "note": "Al suscribirte se abre un mensaje ya rellenado a nuestro equipo: esta página no guarda nada.",
+      "invalid": "Introduce un correo electrónico válido.",
+      "opened": "Se debería haber abierto tu aplicación de correo con el mensaje listo para enviar.",
+      "alternative": "O escríbenos a {{email}}",
+      "mailSubject": "Alta en la newsletter de X-Ops",
+      "mailBody": "Hola,\n\nQuiero recibir las novedades de X-Ops (Dubai 2027 y futuras ediciones).\n\nCorreo: {{email}}"
+    },
+    "sponsorship": {
+      "kicker": "Partners",
+      "title": "Patrocina X-Ops Dubai 2027",
+      "text": "El dossier de 2027 reúne paquetes, beneficios y precios de la edición de Dubái. Descárgalo o escríbenos y te lo contamos.",
+      "cta": "Dossier de patrocinio 2027 (PDF)",
+      "secondary": "Hablar de patrocinio",
+      "mailSubject": "Patrocinio X-Ops Dubai 2027"
+    },
+    "cfp": {
+      "kicker": "Convocatoria de ponentes",
+      "title": "Habla en X-Ops Dubai 2027",
+      "text": "La convocatoria de ponentes se abre cuando la página de Sessionize 2027 esté activa. Sigue nuestros canales para no perdértela.",
+      "cta": "Abrir la convocatoria de ponentes"
+    },
+    "numbers": {
+      "kicker": "Mirando atrás",
+      "title": "Dubái 2026 en cifras",
+      "text": "La primera edición de X-Ops en Dubái, el 30 de noviembre de 2026. Estas cifras salen del programa, los ponentes y los partners publicados.",
+      "items": {
+        "talks": "charlas aceptadas",
+        "speakers": "ponentes",
+        "days": "jornada en una sola sala",
+        "programme": "programa (GST)",
+        "capacity": "aforo máximo",
+        "sponsors": "patrocinadores",
+        "mediaPartners": "media partners"
+      }
+    },
+    "recap": {
+      "kicker": "X-Ops Dubai 2026",
+      "title": "La primera edición de Dubái ya se celebró",
+      "cta": "Ver el archivo de 2026: agenda, ponentes y patrocinadores"
+    }
+  },
+  "dubaiArchive": {
+    "kicker": "X-Ops 2026 · Archivo",
+    "title": "Dubái",
+    "statement": "Una jornada, una sala: X-Ops aterrizó en Dubái el lunes 30 de noviembre de 2026.",
+    "date": "30 de noviembre de 2026",
+    "venue": "in5 Tech, Multi Functional Hall",
+    "city": "Dubái, EAU",
+    "navLabel": "Secciones de X-Ops Dubai 2026",
+    "navAgenda": "Agenda",
+    "navSponsors": "Patrocinadores",
+    "navMedia": "Media partners",
+    "finalKicker": "La historia continúa",
+    "finalTitle": "X-Ops Dubai 2027 se anuncia para finales de noviembre de 2027.",
+    "finalCta": "Ver el anuncio de Dubái 2027"
+  },
+  "dubaiSponsors": {
+    "kicker": "Partners",
+    "title": "Patrocinadores de X-Ops Dubai 2026",
+    "intro": "Las empresas que apoyaron la primera edición de X-Ops en Dubái, el 30 de noviembre de 2026.",
+    "visitWebsite": "Visitar la web de {{sponsor}}",
+    "website": "Web",
+    "disclaimer": "Patrocinadores confirmados de la edición de Dubái 2026, celebrada el 30 de noviembre de 2026."
   }
 }
