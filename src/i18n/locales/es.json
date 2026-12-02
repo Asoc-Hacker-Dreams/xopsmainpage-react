@@ -726,7 +726,7 @@
   "ubication": {
     "sectionPrefix": "Dónde nos encontramos",
     "title": "Sedes",
-    "subtitle": "Madrid ha sido aplazado y está pendiente de nuevas fechas y sedes. Dubái regresa en finales de noviembre de 2027.",
+    "subtitle": "Madrid ha sido aplazado y está pendiente de nuevas fechas y sedes. Dubái regresa a finales de noviembre de 2027.",
     "madrid": {
       "city": "Madrid, España",
       "summit": {
@@ -769,7 +769,7 @@
     },
     "card2": {
       "title": "¿Dónde y Cuándo?",
-      "text": "X-Ops Madrid 2026 está aplazado, con nuevas fechas pendientes de anuncio. X-Ops Dubai 2027 se celebra en finales de noviembre de 2027 en Dubái (fecha exacta y sede por anunciar). La agenda cubre automatización, integración continua, entrega continua, monitoreo y arquitecturas seguras."
+      "text": "X-Ops Madrid 2026 está aplazado, con nuevas fechas pendientes de anuncio. X-Ops Dubai 2027 se celebra a finales de noviembre de 2027 en Dubái (fecha exacta y sede por anunciar). La agenda cubre automatización, integración continua, entrega continua, monitoreo y arquitecturas seguras."
     },
     "card3": {
       "title": "El Futuro del Trabajo",
