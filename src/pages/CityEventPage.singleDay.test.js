@@ -35,10 +35,10 @@ describe('Dubái: archivo 2026 + anuncio 2027 (1-dic-2026)', () => {
   });
 
   it('la sección de la agenda se titula "Programa", no "Programa ejecutivo"', () => {
-    expect(es.cityEvent.summit.agendaTitle).toBe('Programa');
-    expect(en.cityEvent.summit.agendaTitle).toBe('Programme');
+    expect(es.dubaiArchive.agendaTitle).toBe('Programa');
+    expect(en.dubaiArchive.agendaTitle).toBe('Programme');
     for (const loc of [es, en]) {
-      expect(loc.cityEvent.summit.agendaTitle).not.toMatch(/executive/i);
+      expect(loc.dubaiArchive.agendaTitle).not.toMatch(/executive/i);
     }
   });
 
@@ -47,16 +47,6 @@ describe('Dubái: archivo 2026 + anuncio 2027 (1-dic-2026)', () => {
     expect(en.cityEvent.experience.viewSummit).not.toMatch(/summit/i);
     expect(es.cityEvent.program.summit.cta).not.toMatch(/summit/i);
     expect(en.cityEvent.program.summit.cta).not.toMatch(/summit/i);
-  });
-
-  it('el copy de una jornada no promete dos formatos', () => {
-    for (const loc of [es, en]) {
-      expect(loc.cityEvent.program.dubaiTitle).toMatch(/one day|una jornada/i);
-      const textoDubai = JSON.stringify(loc.cityEvent.program.dubaiTitle) +
-        JSON.stringify(loc.cityEvent.program.dubaiSubtitle) +
-        JSON.stringify(loc.cityEvent.program.dubaiTrack);
-      expect(textoDubai).not.toMatch(/two formats|dos formatos/i);
-    }
   });
 
   it('CityEventPage deja de pintar el contenido de 2026 (ahora es un dispatch)', () => {

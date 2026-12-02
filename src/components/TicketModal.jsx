@@ -218,16 +218,23 @@ const sortTicketTypesForEdition = (types, edition) =>
 /** Resolves the countdown target date the same way App.jsx resolves the active city
  *  (getCityFromHostname(window.location.hostname)). Falls back to the closer of the
  *  two known event dates when the hostname doesn't map to a single city (e.g. root domain). */
+const isUpcomingEdition = (city) => {
+  if (!city?.startDate) return false;
+  const excluded = ['postponed', 'held', 'completed', 'past', 'celebrated', 'archived'];
+  if (excluded.includes(city.status)) return false;
+  return new Date(city.startDate).getTime() > Date.now();
+};
+
 const getCountdownTargetDate = () => {
   const hostnameCity = getCityFromHostname(window.location.hostname);
-  if (hostnameCity && cityEvents[hostnameCity]?.startDate && cityEvents[hostnameCity]?.status !== 'postponed') {
+  if (hostnameCity && isUpcomingEdition(cityEvents[hostnameCity])) {
     return new Date(cityEvents[hostnameCity].startDate);
   }
   const upcoming = Object.values(cityEvents)
-    .filter((c) => c.status !== 'postponed')
+    .filter(isUpcomingEdition)
     .map((c) => new Date(c.startDate))
     .sort((a, b) => a - b);
-  return upcoming[0];
+  return upcoming[0] || null;
 };
 
 const formatDate = (iso, locale = 'es') => {

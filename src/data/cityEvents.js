@@ -30,6 +30,7 @@ export const cityEvents = {
     flag: '🇦🇪',
     city: 'Dubai',
     country: 'United Arab Emirates',
+    status: 'held',
     dateRange: '30 November 2026',
     startDate: '2026-11-30',
     endDate: '2026-11-30',
