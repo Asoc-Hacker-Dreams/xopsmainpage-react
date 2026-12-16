@@ -688,6 +688,58 @@ ls -lh dist/assets/*.js
 
 ---
 
+## 🤝 Review & PR Contracts
+
+These rules apply to all agent/human changes and to PR review comments in this repo.
+
+### Contracts (must hold)
+
+- **Dry-run + confirm + Gate2**: Any operational/destructive action (deploy, infra change, data migration, secret rotation, production config change) must be executed as a dry-run first, require explicit human confirmation before the real action, and pass Gate2 approval before rollout. Never auto-apply production-impacting changes.
+- **Vault secrets only**: Secrets come from the approved vault/secret store (GitHub Actions secrets, environment-injected vault values). Never hardcode secrets, commit `.env` with real values, paste tokens/keys in issues/PRs/logs, or add fallback defaults for credentials. Reference secrets by name only.
+- **Multi-arch (amd64 + arm64)**: Any container image or release artifact built/distributed by this project must support `linux/amd64` and `linux/arm64`. CI/build pipelines must not produce amd64-only images unless a documented, time-boxed exception ADR exists.
+- **ADRs in `docs/`**: Architecture/operational decisions (new integrations, auth flows, data contracts, deployment topology, security exceptions) must be recorded as an ADR under `docs/` (or `docs/adr/`) with context, decision, consequences, and status.
+
+### Threat model by zone
+
+| Zone | Trust boundary / assets | Primary threats | Required controls |
+|---|---|---|---|
+| **Browser / Client (React SPA)** | Untrusted runtime; user PII in forms, session state, wallet/ticket UX | XSS, leaking secrets/PII, unsafe HTML, malicious links, broken auth assumptions | No secrets in frontend, sanitize/untrusted-render guards, CSP-compatible patterns, HTTPS-only endpoints, minimal PII in logs/storage |
+| **Edge / Hosting (Netlify/CDN/nginx)** | Public entrypoint; serves bundle, headers, redirects | Cache/redirect abuse, missing security headers, stale/misconfigured routing, supply-chain via CDN scripts | Enforce security headers, strict redirects, pinned/approved script sources, review `netlify.toml`/`nginx.conf`/`vercel.json` changes as security-sensitive |
+| **Backend integrations (TriskelGate / external APIs)** | Trusted-by-contract APIs; ticket/checkout/order data | SSRF-like misuse via config, broken contract, auth/token leakage, timeout/failure cascades | Use adapters with circuit breaker/timeouts, validate responses against contracts, no secrets in URLs logged, fail safe with user-visible errors |
+| **CI/CD & supply chain (GitHub Actions, npm, Docker)** | Build credentials, publish rights, dependency graph | Dependency malware/CVEs, secret exfiltration, workflow injection, poisoned images | Least-privilege workflow perms, pinned/approved actions where required, `npm audit`/SAST/SBOM checks, no secrets in PR from forks, multi-arch image builds |
+| **Data & secrets (env, vault, local storage)** | API base URLs, tokens, user-consent state | Secret sprawl, accidental commit, over-broad exposure | Vault/GitHub secrets only, `.env.example` documents names not values, never persist secrets in localStorage/IndexedDB, rotate on leak |
+
+Reviewers must call out changes that cross a zone boundary (e.g., client -> new backend, CI -> deploy) and confirm the relevant controls.
+
+### What NOT to comment (review noise)
+
+Do not leave review comments that are purely:
+
+- **Style / nits / formatting** (indentation, quotes, semicolons, import order, line wrapping) when a formatter/linter can enforce it.
+- **Personal preference** rewrites with no correctness, security, performance, or maintainability impact.
+- **Speculative "maybe later"** suggestions not grounded in the PR's goal or an existing bug/risk.
+- **Generated/build artifacts** unless the artifact is the deliverable being reviewed.
+
+If it can be fixed by `eslint/prettier/tsc` or is not actionable, do not comment; rely on automation.
+
+### Mandatory severity labeling for findings
+
+Every review finding **must** be labeled with exactly one severity: `[CRITICO]`, `[ALTO]`, `[MEDIO]`, or `[BAJO]`. No unlabeled findings.
+
+| Severity | Criteria | Examples |
+|---|---|---|
+| **[CRITICO]** | Exploitable now or causes data loss/security breach/production outage; blocks merge. | Secret committed, auth bypass, RCE/XSS with user data exposure, payment/ticket integrity break, destructive deploy without gate. |
+| **[ALTO]** | High-impact bug or security weakness likely to hit production; fix before merge unless explicitly risk-accepted. | Missing auth/validation on sensitive path, broken checkout flow, unhandled PII leak, unsafe external script, missing timeout causing cascading failure. |
+| **[MEDIO]** | Real defect or maintainability/security debt with limited blast radius; should be fixed, can be scheduled if justified. | Missing error handling on non-critical path, contract mismatch without data loss, accessibility blocker on secondary flow, flaky test hiding regressions. |
+| **[BAJO]** | Minor issue, low risk, or improvement with clear but small value; non-blocking. | Doc inaccuracy, missing edge-case test, small perf improvement, clearer naming that prevents future misuse. |
+
+Labeling rules:
+- Prefix the finding title/comment with the severity tag (e.g., `[ALTO] Checkout status poll lacks timeout`).
+- State impact and the affected zone when relevant.
+- If uncertain between two levels, pick the higher one and note the assumption.
+
+---
+
 **Remember**: 
 - Security and code quality are paramount
 - Resolve merge conflicts carefully using the guide above
